@@ -25,19 +25,19 @@ export default async function ServicesPage() {
 
   return (
     <>
-      <section className="relative overflow-hidden bg-[#071426] pt-32 pb-20">
-        <div className="bg-tech-grid pointer-events-none absolute inset-0 opacity-60" />
+      <section className="relative overflow-hidden bg-gradient-to-b from-[#F8FAFC] to-[#F3F7FC] pt-32 pb-20">
+        <div className="bg-tech-grid-light pointer-events-none absolute inset-0 opacity-75" />
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <span className="inline-flex items-center rounded-full border border-[#22D3EE]/30 bg-[#0B1D35] px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-[#22D3EE]">
+          <span className="inline-flex items-center rounded-full border border-[#2563EB]/20 bg-white px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-[#2563EB] shadow-sm">
             Services Overview
           </span>
           <StaggeredHeading
             text="Technology Solutions Built Around Your Business."
             highlightWords={['Technology', 'Solutions', 'Business']}
             as="h1"
-            className="mt-5 max-w-4xl font-display text-4xl font-extrabold leading-tight text-[#F8FAFC] sm:text-5xl"
+            className="mt-5 max-w-4xl font-display text-4xl font-extrabold leading-tight text-[#14243B] sm:text-5xl"
           />
-          <p className="mt-5 max-w-3xl text-base leading-relaxed text-[#A9B9CE] sm:text-lg">
+          <p className="mt-5 max-w-3xl text-base leading-relaxed text-[#475569] sm:text-lg">
             Every offering below can be scoped independently or combined into an
             end-to-end digital delivery engagement. Service visibility and details are
             managed dynamically through our backend platform.
@@ -45,24 +45,24 @@ export default async function ServicesPage() {
         </div>
       </section>
 
-      <section className="bg-[#0B1D35] py-20">
+      <section className="bg-[#F3F7FC] py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-8 md:grid-cols-2">
             {services.map((service) => (
               <TiltGlowCard
                 key={service.slug}
-                className="flex h-full flex-col justify-between rounded-3xl border border-[#A9B9CE]/15 bg-[#071426]/85 p-7 shadow-card-dark transition-colors hover:border-[#22D3EE]/45"
+                className="h-full rounded-3xl border border-slate-200 bg-white p-7 shadow-sm transition-all hover:border-[#2563EB]/45 hover:shadow-lg"
               >
                 <div>
                   <div className="flex items-start justify-between gap-4">
-                    <span className="flex h-12 w-12 items-center justify-center rounded-xl border border-[#3B82F6]/30 bg-[#102743] text-[#22D3EE]">
+                    <span className="flex h-12 w-12 items-center justify-center rounded-xl border border-[#2563EB]/20 bg-[#EFF6FF] text-[#2563EB]">
                       <ServiceIcon name={service.icon} className="h-6 w-6" />
                     </span>
                     <div className="flex flex-wrap justify-end gap-1.5">
                       {service.technologies.slice(0, 3).map((tech) => (
                         <span
                           key={tech}
-                          className="rounded-md border border-[#3B82F6]/20 bg-[#0B1D35] px-2 py-0.5 text-[11px] text-[#A9B9CE]"
+                          className="rounded-md border border-slate-200 bg-[#F8FAFC] px-2 py-0.5 text-[11px] font-medium text-[#475569]"
                         >
                           {tech}
                         </span>
@@ -70,10 +70,10 @@ export default async function ServicesPage() {
                     </div>
                   </div>
 
-                  <h2 className="mt-5 font-display text-2xl font-bold text-[#F8FAFC]">
+                  <h2 className="mt-5 font-display text-2xl font-bold text-[#14243B]">
                     {service.title}
                   </h2>
-                  <p className="mt-2.5 text-sm leading-relaxed text-[#A9B9CE]">
+                  <p className="mt-2.5 text-sm leading-relaxed text-[#475569]">
                     {service.description}
                   </p>
 
@@ -81,26 +81,26 @@ export default async function ServicesPage() {
                     {service.features.slice(0, 4).map((feat) => (
                       <li
                         key={feat}
-                        className="flex items-center gap-2 text-sm text-[#F8FAFC]/90"
+                        className="flex items-center gap-2 text-sm text-[#14243B]"
                       >
-                        <Check className="h-4 w-4 shrink-0 text-[#22D3EE]" />
+                        <Check className="h-4 w-4 shrink-0 text-[#2563EB]" />
                         <span>{feat}</span>
                       </li>
                     ))}
                   </ul>
                 </div>
 
-                <div className="mt-7 flex flex-wrap items-center justify-between gap-4 border-t border-[#A9B9CE]/15 pt-5">
+                <div className="mt-7 flex flex-wrap items-center justify-between gap-4 border-t border-slate-200 pt-5">
                   <Link
                     href={`/services/${service.slug}`}
-                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#22D3EE] hover:underline"
+                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#2563EB] hover:underline"
                   >
                     <span>Explore Service Details</span>
                     <ArrowRight className="h-4 w-4" />
                   </Link>
                   <Link
                     href={`/get-started?service=${encodeURIComponent(service.title)}`}
-                    className="rounded-lg border border-[#3B82F6]/40 bg-[#102743] px-4 py-2 text-xs font-semibold text-[#F8FAFC] transition-colors hover:border-[#22D3EE]"
+                    className="rounded-lg border border-slate-200 bg-[#F8FAFC] px-4 py-2 text-xs font-semibold text-[#14243B] transition-colors hover:border-[#2563EB] hover:text-[#2563EB]"
                   >
                     Request Scope
                   </Link>

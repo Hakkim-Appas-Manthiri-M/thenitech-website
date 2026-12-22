@@ -52,13 +52,11 @@ export const AdminDashboardClient: React.FC = () => {
   const [checkingAuth, setCheckingAuth] = useState(true);
   const [tab, setTab] = useState<AdminTab>('overview');
 
-  // Login Form State (never pre-populated with hardcoded credentials)
   const [loginEmail, setLoginEmail] = useState('');
   const [loginPassword, setLoginPassword] = useState('');
   const [loginLoading, setLoginLoading] = useState(false);
   const [loginError, setLoginError] = useState<string | null>(null);
 
-  // Dashboard Data
   const [counts, setCounts] = useState<Record<string, number>>({});
   const [inquiries, setInquiries] = useState<ContactInquiryItem[]>([]);
   const [inquiryFilter, setInquiryFilter] = useState<string>('all');
@@ -183,33 +181,33 @@ export const AdminDashboardClient: React.FC = () => {
 
   if (checkingAuth) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#071426] text-[#F8FAFC]">
-        <Loader2 className="h-8 w-8 animate-spin text-[#22D3EE]" />
+      <div className="flex min-h-screen items-center justify-center bg-[#F3F7FC] text-[#14243B]">
+        <Loader2 className="h-8 w-8 animate-spin text-[#2563EB]" />
       </div>
     );
   }
 
   if (!admin) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#071426] px-4 py-16">
-        <div className="w-full max-w-md rounded-3xl border border-[#A9B9CE]/20 bg-[#0B1D35] p-8 shadow-2xl">
+      <div className="flex min-h-screen items-center justify-center bg-[#F3F7FC] px-4 py-16">
+        <div className="w-full max-w-md rounded-3xl border border-slate-200 bg-white p-8 shadow-xl">
           <div className="flex items-center justify-between">
-            <BrandLogo variant="dark" />
-            <span className="inline-flex items-center gap-1 rounded-full border border-[#22D3EE]/30 bg-[#102743] px-3 py-1 text-[11px] font-mono text-[#22D3EE]">
+            <BrandLogo variant="light" />
+            <span className="inline-flex items-center gap-1 rounded-full border border-[#2563EB]/20 bg-[#EFF6FF] px-3 py-1 text-[11px] font-mono font-semibold text-[#2563EB]">
               <Lock className="h-3 w-3" /> Admin
             </span>
           </div>
 
-          <h1 className="mt-6 font-display text-2xl font-bold text-[#F8FAFC]">
+          <h1 className="mt-6 font-display text-2xl font-bold text-[#14243B]">
             Administrator Sign In
           </h1>
-          <p className="mt-1.5 text-sm text-[#A9B9CE]">
+          <p className="mt-1.5 text-sm text-[#475569]">
             Sign in with your provisioned administrator account to manage inquiries,
             services, projects, and site content.
           </p>
 
           {loginError && (
-            <div className="mt-5 rounded-xl border border-rose-500/35 bg-rose-500/10 p-3.5 text-xs text-rose-300">
+            <div className="mt-5 rounded-xl border border-rose-200 bg-rose-50 p-3.5 text-xs text-rose-700">
               {loginError}
             </div>
           )}
@@ -218,7 +216,7 @@ export const AdminDashboardClient: React.FC = () => {
             <div>
               <label
                 htmlFor="admin-email"
-                className="block text-xs font-semibold uppercase tracking-wider text-[#A9B9CE]"
+                className="block text-xs font-semibold uppercase tracking-wider text-[#334155]"
               >
                 Admin Email
               </label>
@@ -229,14 +227,14 @@ export const AdminDashboardClient: React.FC = () => {
                 value={loginEmail}
                 onChange={(e) => setLoginEmail(e.target.value)}
                 placeholder="admin@yourdomain.com"
-                className="mt-1.5 w-full rounded-xl border border-[#A9B9CE]/20 bg-[#071426] px-4 py-3 text-sm text-[#F8FAFC] focus:border-[#22D3EE] focus:outline-none"
+                className="mt-1.5 w-full rounded-xl border border-slate-200 bg-[#F8FAFC] px-4 py-3 text-sm text-[#14243B] focus:border-[#2563EB] focus:bg-white focus:outline-none"
               />
             </div>
 
             <div>
               <label
                 htmlFor="admin-password"
-                className="block text-xs font-semibold uppercase tracking-wider text-[#A9B9CE]"
+                className="block text-xs font-semibold uppercase tracking-wider text-[#334155]"
               >
                 Password
               </label>
@@ -247,21 +245,21 @@ export const AdminDashboardClient: React.FC = () => {
                 value={loginPassword}
                 onChange={(e) => setLoginPassword(e.target.value)}
                 placeholder="••••••••••••"
-                className="mt-1.5 w-full rounded-xl border border-[#A9B9CE]/20 bg-[#071426] px-4 py-3 text-sm text-[#F8FAFC] focus:border-[#22D3EE] focus:outline-none"
+                className="mt-1.5 w-full rounded-xl border border-slate-200 bg-[#F8FAFC] px-4 py-3 text-sm text-[#14243B] focus:border-[#2563EB] focus:bg-white focus:outline-none"
               />
             </div>
 
             <button
               type="submit"
               disabled={loginLoading}
-              className="w-full rounded-xl bg-gradient-to-r from-[#2563EB] to-[#22D3EE] py-3 text-sm font-semibold text-[#F8FAFC] transition-all hover:brightness-110 disabled:opacity-60"
+              className="w-full rounded-xl bg-gradient-to-r from-[#2563EB] to-[#0891B2] py-3 text-sm font-semibold text-white transition-all hover:brightness-110 disabled:opacity-60"
             >
               {loginLoading ? 'Verifying...' : 'Sign In to Dashboard'}
             </button>
           </form>
 
-          <div className="mt-6 border-t border-[#A9B9CE]/15 pt-4 text-center">
-            <Link href="/" className="text-xs text-[#A9B9CE] hover:text-[#22D3EE]">
+          <div className="mt-6 border-t border-slate-200 pt-4 text-center">
+            <Link href="/" className="text-xs text-[#475569] hover:text-[#2563EB]">
               &larr; Return to Public Website
             </Link>
           </div>
@@ -281,27 +279,27 @@ export const AdminDashboardClient: React.FC = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-[#071426] text-[#F8FAFC]">
+    <div className="min-h-screen bg-[#F3F7FC] text-[#14243B]">
       {/* Admin Top Bar */}
-      <header className="border-b border-[#A9B9CE]/15 bg-[#0B1D35] px-4 py-3.5 sm:px-6">
+      <header className="border-b border-slate-200 bg-white px-4 py-3.5 sm:px-6">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4">
           <div className="flex items-center gap-4">
             <Link href="/" aria-label="TheniTech Home">
-              <BrandLogo variant="dark" />
+              <BrandLogo variant="light" />
             </Link>
-            <span className="hidden rounded-lg border border-[#22D3EE]/30 bg-[#102743] px-2.5 py-1 text-xs font-mono text-[#22D3EE] sm:inline-block">
+            <span className="hidden rounded-lg border border-[#2563EB]/20 bg-[#EFF6FF] px-2.5 py-1 text-xs font-mono font-semibold text-[#2563EB] sm:inline-block">
               Admin Control Center
             </span>
           </div>
 
           <div className="flex items-center gap-3">
-            <span className="hidden text-xs text-[#A9B9CE] sm:inline">
-              Signed in as <strong className="text-[#F8FAFC]">{admin.name}</strong>
+            <span className="hidden text-xs text-[#475569] sm:inline">
+              Signed in as <strong className="text-[#14243B]">{admin.name}</strong>
             </span>
             <button
               type="button"
               onClick={handleLogout}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-[#A9B9CE]/20 bg-[#071426] px-3.5 py-2 text-xs font-medium text-[#F8FAFC] hover:border-rose-400/50 hover:text-rose-300"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-[#F8FAFC] px-3.5 py-2 text-xs font-medium text-[#14243B] hover:border-rose-300 hover:text-rose-600"
             >
               <LogOut className="h-3.5 w-3.5" />
               <span>Sign Out</span>
@@ -313,7 +311,7 @@ export const AdminDashboardClient: React.FC = () => {
       <div className="mx-auto grid max-w-7xl gap-6 px-4 py-8 sm:px-6 lg:grid-cols-12">
         {/* Sidebar Tabs */}
         <aside className="lg:col-span-3">
-          <nav className="space-y-1.5 rounded-2xl border border-[#A9B9CE]/15 bg-[#0B1D35] p-3">
+          <nav className="space-y-1.5 rounded-2xl border border-slate-200 bg-white p-3 shadow-sm">
             {navItems.map((item) => {
               const Icon = item.icon;
               const active = tab === item.id;
@@ -325,7 +323,7 @@ export const AdminDashboardClient: React.FC = () => {
                   className={`flex w-full items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium transition-colors ${
                     active
                       ? 'bg-gradient-to-r from-[#2563EB] to-[#3B82F6] text-white'
-                      : 'text-[#A9B9CE] hover:bg-[#102743] hover:text-[#F8FAFC]'
+                      : 'text-[#475569] hover:bg-[#F3F7FC] hover:text-[#14243B]'
                   }`}
                 >
                   <Icon className="h-4 w-4" />
@@ -342,8 +340,8 @@ export const AdminDashboardClient: React.FC = () => {
             <div
               className={`mb-5 rounded-xl border px-4 py-3 text-sm ${
                 notice.isError
-                  ? 'border-rose-500/35 bg-rose-500/10 text-rose-200'
-                  : 'border-emerald-500/35 bg-emerald-500/10 text-emerald-200'
+                  ? 'border-rose-200 bg-rose-50 text-rose-800'
+                  : 'border-emerald-200 bg-emerald-50 text-emerald-800'
               }`}
             >
               {notice.text}
@@ -353,10 +351,10 @@ export const AdminDashboardClient: React.FC = () => {
           {tab === 'overview' && (
             <div className="space-y-6">
               <div>
-                <h1 className="font-display text-2xl font-bold text-[#F8FAFC]">
+                <h1 className="font-display text-2xl font-bold text-[#14243B]">
                   Database Overview
                 </h1>
-                <p className="mt-1 text-xs text-[#A9B9CE]">
+                <p className="mt-1 text-xs text-[#475569]">
                   Live counts retrieved directly from MongoDB Atlas.
                 </p>
               </div>
@@ -372,10 +370,10 @@ export const AdminDashboardClient: React.FC = () => {
                 ].map((stat) => (
                   <div
                     key={stat.label}
-                    className="rounded-2xl border border-[#A9B9CE]/15 bg-[#0B1D35] p-5"
+                    className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"
                   >
-                    <p className="text-xs font-medium text-[#A9B9CE]">{stat.label}</p>
-                    <p className="mt-2 font-display text-2xl font-bold text-[#22D3EE]">
+                    <p className="text-xs font-medium text-[#475569]">{stat.label}</p>
+                    <p className="mt-2 font-display text-2xl font-bold text-[#2563EB]">
                       {stat.value}
                     </p>
                   </div>
@@ -387,13 +385,13 @@ export const AdminDashboardClient: React.FC = () => {
           {tab === 'inquiries' && (
             <div className="space-y-5">
               <div className="flex flex-wrap items-center justify-between gap-4">
-                <h2 className="font-display text-xl font-bold text-[#F8FAFC]">
+                <h2 className="font-display text-xl font-bold text-[#14243B]">
                   Contact &amp; Consultation Inquiries
                 </h2>
                 <select
                   value={inquiryFilter}
                   onChange={(e) => setInquiryFilter(e.target.value)}
-                  className="rounded-xl border border-[#A9B9CE]/20 bg-[#0B1D35] px-3.5 py-2 text-xs text-[#F8FAFC]"
+                  className="rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs text-[#14243B]"
                 >
                   <option value="all">All Statuses</option>
                   <option value="new">New</option>
@@ -404,7 +402,7 @@ export const AdminDashboardClient: React.FC = () => {
               </div>
 
               {inquiries.length === 0 ? (
-                <div className="rounded-2xl border border-[#A9B9CE]/15 bg-[#0B1D35] p-10 text-center text-sm text-[#A9B9CE]">
+                <div className="rounded-2xl border border-slate-200 bg-white p-10 text-center text-sm text-[#475569]">
                   No inquiries found for this filter.
                 </div>
               ) : (
@@ -412,26 +410,26 @@ export const AdminDashboardClient: React.FC = () => {
                   {inquiries.map((inq) => (
                     <div
                       key={inq._id}
-                      className="rounded-2xl border border-[#A9B9CE]/15 bg-[#0B1D35] p-5"
+                      className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"
                     >
                       <div className="flex flex-wrap items-start justify-between gap-4">
                         <div>
                           <div className="flex flex-wrap items-center gap-2">
-                            <span className="font-display text-base font-bold text-[#F8FAFC]">
+                            <span className="font-display text-base font-bold text-[#14243B]">
                               {inq.name}
                             </span>
-                            <span className="rounded-full bg-[#102743] px-2.5 py-0.5 text-[11px] font-mono text-[#22D3EE]">
+                            <span className="rounded-full bg-[#EFF6FF] px-2.5 py-0.5 text-[11px] font-mono font-semibold text-[#2563EB]">
                               {inq.inquiryType}
                             </span>
-                            <span className="text-xs text-[#A9B9CE]">
+                            <span className="text-xs text-[#64748B]">
                               {new Date(inq.createdAt).toLocaleString()}
                             </span>
                           </div>
-                          <p className="mt-1 text-xs text-[#A9B9CE]">
+                          <p className="mt-1 text-xs text-[#475569]">
                             {inq.email} &middot; {inq.phone}
                             {inq.company ? ` · ${inq.company}` : ''}
                           </p>
-                          <p className="mt-2 text-xs font-semibold text-[#3B82F6]">
+                          <p className="mt-2 text-xs font-semibold text-[#2563EB]">
                             Service: {inq.service}
                             {inq.budget ? ` · Budget: ${inq.budget}` : ''}
                             {inq.timeline ? ` · Timeline: ${inq.timeline}` : ''}
@@ -447,7 +445,7 @@ export const AdminDashboardClient: React.FC = () => {
                                 e.target.value as InquiryStatus
                               )
                             }
-                            className="rounded-lg border border-[#A9B9CE]/20 bg-[#071426] px-2.5 py-1.5 text-xs text-[#F8FAFC]"
+                            className="rounded-lg border border-slate-200 bg-[#F8FAFC] px-2.5 py-1.5 text-xs text-[#14243B]"
                           >
                             <option value="new">New</option>
                             <option value="in_review">In Review</option>
@@ -458,13 +456,13 @@ export const AdminDashboardClient: React.FC = () => {
                             type="button"
                             onClick={() => handleInquiryDelete(inq._id)}
                             aria-label="Delete inquiry"
-                            className="rounded-lg border border-rose-500/30 p-1.5 text-rose-400 hover:bg-rose-500/10"
+                            className="rounded-lg border border-rose-200 p-1.5 text-rose-600 hover:bg-rose-50"
                           >
                             <Trash2 className="h-3.5 w-3.5" />
                           </button>
                         </div>
                       </div>
-                      <p className="mt-3 rounded-xl bg-[#071426] p-3.5 text-xs leading-relaxed text-[#F8FAFC]/90">
+                      <p className="mt-3 rounded-xl bg-[#F8FAFC] p-3.5 text-xs leading-relaxed text-[#334155]">
                         {inq.message}
                       </p>
                     </div>
@@ -513,110 +511,110 @@ export const AdminDashboardClient: React.FC = () => {
           {tab === 'content' && siteContent && (
             <form
               onSubmit={handleSaveSiteContent}
-              className="space-y-5 rounded-2xl border border-[#A9B9CE]/15 bg-[#0B1D35] p-6"
+              className="space-y-5 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"
             >
               <div className="flex items-center gap-2">
-                <Settings className="h-5 w-5 text-[#22D3EE]" />
-                <h2 className="font-display text-xl font-bold text-[#F8FAFC]">
+                <Settings className="h-5 w-5 text-[#2563EB]" />
+                <h2 className="font-display text-xl font-bold text-[#14243B]">
                   Homepage &amp; Contact Settings
                 </h2>
               </div>
 
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
-                  <label className="mb-1 block text-xs text-[#A9B9CE]">Hero Badge</label>
+                  <label className="mb-1 block text-xs font-medium text-[#475569]">Hero Badge</label>
                   <input
                     value={siteContent.heroBadge}
                     onChange={(e) =>
                       setSiteContent({ ...siteContent, heroBadge: e.target.value })
                     }
-                    className="w-full rounded-xl border border-[#A9B9CE]/20 bg-[#071426] px-3.5 py-2.5 text-sm text-[#F8FAFC]"
+                    className="w-full rounded-xl border border-slate-200 bg-[#F8FAFC] px-3.5 py-2.5 text-sm text-[#14243B]"
                   />
                 </div>
                 <div>
-                  <label className="mb-1 block text-xs text-[#A9B9CE]">Hero Heading</label>
+                  <label className="mb-1 block text-xs font-medium text-[#475569]">Hero Heading</label>
                   <input
                     value={siteContent.heroHeading}
                     onChange={(e) =>
                       setSiteContent({ ...siteContent, heroHeading: e.target.value })
                     }
-                    className="w-full rounded-xl border border-[#A9B9CE]/20 bg-[#071426] px-3.5 py-2.5 text-sm text-[#F8FAFC]"
+                    className="w-full rounded-xl border border-slate-200 bg-[#F8FAFC] px-3.5 py-2.5 text-sm text-[#14243B]"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="mb-1 block text-xs text-[#A9B9CE]">Hero Description</label>
+                <label className="mb-1 block text-xs font-medium text-[#475569]">Hero Description</label>
                 <textarea
                   rows={2}
                   value={siteContent.heroDescription}
                   onChange={(e) =>
                     setSiteContent({ ...siteContent, heroDescription: e.target.value })
                   }
-                  className="w-full rounded-xl border border-[#A9B9CE]/20 bg-[#071426] px-3.5 py-2.5 text-sm text-[#F8FAFC]"
+                  className="w-full rounded-xl border border-slate-200 bg-[#F8FAFC] px-3.5 py-2.5 text-sm text-[#14243B]"
                 />
               </div>
 
               <div>
-                <label className="mb-1 block text-xs text-[#A9B9CE]">About Heading</label>
+                <label className="mb-1 block text-xs font-medium text-[#475569]">About Heading</label>
                 <input
                   value={siteContent.aboutHeading}
                   onChange={(e) =>
                     setSiteContent({ ...siteContent, aboutHeading: e.target.value })
                   }
-                  className="w-full rounded-xl border border-[#A9B9CE]/20 bg-[#071426] px-3.5 py-2.5 text-sm text-[#F8FAFC]"
+                  className="w-full rounded-xl border border-slate-200 bg-[#F8FAFC] px-3.5 py-2.5 text-sm text-[#14243B]"
                 />
               </div>
 
               <div>
-                <label className="mb-1 block text-xs text-[#A9B9CE]">About Description</label>
+                <label className="mb-1 block text-xs font-medium text-[#475569]">About Description</label>
                 <textarea
                   rows={3}
                   value={siteContent.aboutDescription}
                   onChange={(e) =>
                     setSiteContent({ ...siteContent, aboutDescription: e.target.value })
                   }
-                  className="w-full rounded-xl border border-[#A9B9CE]/20 bg-[#071426] px-3.5 py-2.5 text-sm text-[#F8FAFC]"
+                  className="w-full rounded-xl border border-slate-200 bg-[#F8FAFC] px-3.5 py-2.5 text-sm text-[#14243B]"
                 />
               </div>
 
               <div className="grid gap-4 sm:grid-cols-3">
                 <div>
-                  <label className="mb-1 block text-xs text-[#A9B9CE]">Contact Email</label>
+                  <label className="mb-1 block text-xs font-medium text-[#475569]">Contact Email</label>
                   <input
                     type="email"
                     value={siteContent.contactEmail}
                     onChange={(e) =>
                       setSiteContent({ ...siteContent, contactEmail: e.target.value })
                     }
-                    className="w-full rounded-xl border border-[#A9B9CE]/20 bg-[#071426] px-3.5 py-2.5 text-sm text-[#F8FAFC]"
+                    className="w-full rounded-xl border border-slate-200 bg-[#F8FAFC] px-3.5 py-2.5 text-sm text-[#14243B]"
                   />
                 </div>
                 <div>
-                  <label className="mb-1 block text-xs text-[#A9B9CE]">Contact Phone</label>
+                  <label className="mb-1 block text-xs font-medium text-[#475569]">Contact Phone</label>
                   <input
                     value={siteContent.contactPhone}
                     onChange={(e) =>
                       setSiteContent({ ...siteContent, contactPhone: e.target.value })
                     }
-                    className="w-full rounded-xl border border-[#A9B9CE]/20 bg-[#071426] px-3.5 py-2.5 text-sm text-[#F8FAFC]"
+                    className="w-full rounded-xl border border-slate-200 bg-[#F8FAFC] px-3.5 py-2.5 text-sm text-[#14243B]"
                   />
                 </div>
                 <div>
-                  <label className="mb-1 block text-xs text-[#A9B9CE]">Office Address</label>
+                  <label className="mb-1 block text-xs font-medium text-[#475569]">Office Address</label>
                   <input
                     value={siteContent.contactAddress}
                     onChange={(e) =>
                       setSiteContent({ ...siteContent, contactAddress: e.target.value })
                     }
-                    className="w-full rounded-xl border border-[#A9B9CE]/20 bg-[#071426] px-3.5 py-2.5 text-sm text-[#F8FAFC]"
+                    className="w-full rounded-xl border border-slate-200 bg-[#F8FAFC] px-3.5 py-2.5 text-sm text-[#14243B]"
                   />
                 </div>
               </div>
 
               <button
                 type="submit"
-                className="rounded-xl bg-gradient-to-r from-[#2563EB] to-[#22D3EE] px-6 py-2.5 text-sm font-semibold text-[#F8FAFC]"
+                className="rounded-xl bg-gradient-to-r from-[#2563EB] to-[#0891B2] px-6 py-2.5 text-sm font-semibold text-white"
               >
                 Save Homepage &amp; Contact Settings
               </button>

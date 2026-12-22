@@ -7,7 +7,7 @@ import { slugify } from '@/lib/utils';
 import type { FaqItem, ProjectItem, ServiceItem, TestimonialItem } from '@/types';
 
 const inputStyle =
-  'w-full rounded-xl border border-[#A9B9CE]/20 bg-[#071426] px-3.5 py-2.5 text-sm text-[#F8FAFC] placeholder-[#A9B9CE]/45 focus:border-[#22D3EE] focus:outline-none';
+  'w-full rounded-xl border border-slate-200 bg-[#F8FAFC] px-3.5 py-2.5 text-sm text-[#14243B] placeholder-[#64748B] focus:border-[#2563EB] focus:bg-white focus:outline-none';
 
 /* ==================== SERVICES MANAGER ==================== */
 export const ServicesAdminPanel: React.FC<{
@@ -85,17 +85,17 @@ export const ServicesAdminPanel: React.FC<{
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h2 className="font-display text-xl font-bold text-[#F8FAFC]">
+          <h2 className="font-display text-xl font-bold text-[#14243B]">
             Manage Services
           </h2>
-          <p className="text-xs text-[#A9B9CE]">
+          <p className="text-xs text-[#475569]">
             Toggle service visibility so only active company offerings appear publicly.
           </p>
         </div>
         <button
           type="button"
           onClick={openNew}
-          className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#2563EB] to-[#22D3EE] px-4 py-2 text-xs font-semibold text-[#F8FAFC]"
+          className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#2563EB] to-[#0891B2] px-4 py-2 text-xs font-semibold text-white"
         >
           <Plus className="h-4 w-4" /> Add Service
         </button>
@@ -104,14 +104,14 @@ export const ServicesAdminPanel: React.FC<{
       {editing && (
         <form
           onSubmit={handleSave}
-          className="space-y-4 rounded-2xl border border-[#22D3EE]/35 bg-[#102743]/70 p-5"
+          className="space-y-4 rounded-2xl border border-[#2563EB]/25 bg-white p-5 shadow-sm"
         >
-          <h3 className="font-display text-base font-bold text-[#F8FAFC]">
+          <h3 className="font-display text-base font-bold text-[#14243B]">
             {editing._id ? 'Edit Service' : 'New Service'}
           </h3>
           <div className="grid gap-4 sm:grid-cols-2">
             <div>
-              <label className="mb-1 block text-xs text-[#A9B9CE]">Title *</label>
+              <label className="mb-1 block text-xs font-medium text-[#475569]">Title *</label>
               <input
                 required
                 value={editing.title || ''}
@@ -126,7 +126,7 @@ export const ServicesAdminPanel: React.FC<{
               />
             </div>
             <div>
-              <label className="mb-1 block text-xs text-[#A9B9CE]">Slug *</label>
+              <label className="mb-1 block text-xs font-medium text-[#475569]">Slug *</label>
               <input
                 required
                 value={editing.slug || ''}
@@ -138,7 +138,7 @@ export const ServicesAdminPanel: React.FC<{
 
           <div className="grid gap-4 sm:grid-cols-3">
             <div>
-              <label className="mb-1 block text-xs text-[#A9B9CE]">Icon Key</label>
+              <label className="mb-1 block text-xs font-medium text-[#475569]">Icon Key</label>
               <select
                 value={editing.icon || 'Code2'}
                 onChange={(e) => setEditing({ ...editing, icon: e.target.value })}
@@ -154,7 +154,7 @@ export const ServicesAdminPanel: React.FC<{
               </select>
             </div>
             <div>
-              <label className="mb-1 block text-xs text-[#A9B9CE]">Display Order</label>
+              <label className="mb-1 block text-xs font-medium text-[#475569]">Display Order</label>
               <input
                 type="number"
                 value={editing.order ?? 0}
@@ -165,7 +165,7 @@ export const ServicesAdminPanel: React.FC<{
               />
             </div>
             <div className="flex items-end pb-2">
-              <label className="flex items-center gap-2 text-sm text-[#F8FAFC]">
+              <label className="flex items-center gap-2 text-sm text-[#14243B]">
                 <input
                   type="checkbox"
                   checked={Boolean(editing.active)}
@@ -177,7 +177,7 @@ export const ServicesAdminPanel: React.FC<{
           </div>
 
           <div>
-            <label className="mb-1 block text-xs text-[#A9B9CE]">Short Description *</label>
+            <label className="mb-1 block text-xs font-medium text-[#475569]">Short Description *</label>
             <textarea
               required
               rows={2}
@@ -188,7 +188,7 @@ export const ServicesAdminPanel: React.FC<{
           </div>
 
           <div>
-            <label className="mb-1 block text-xs text-[#A9B9CE]">
+            <label className="mb-1 block text-xs font-medium text-[#475569]">
               Features (comma-separated)
             </label>
             <input
@@ -207,7 +207,7 @@ export const ServicesAdminPanel: React.FC<{
           </div>
 
           <div>
-            <label className="mb-1 block text-xs text-[#A9B9CE]">
+            <label className="mb-1 block text-xs font-medium text-[#475569]">
               Technologies (comma-separated)
             </label>
             <input
@@ -229,14 +229,14 @@ export const ServicesAdminPanel: React.FC<{
             <button
               type="submit"
               disabled={saving}
-              className="rounded-xl bg-[#2563EB] px-5 py-2 text-xs font-semibold text-white hover:bg-[#3B82F6]"
+              className="rounded-xl bg-[#2563EB] px-5 py-2 text-xs font-semibold text-white hover:bg-[#1D4ED8]"
             >
               {saving ? 'Saving...' : 'Save Service'}
             </button>
             <button
               type="button"
               onClick={() => setEditing(null)}
-              className="rounded-xl border border-[#A9B9CE]/20 px-4 py-2 text-xs text-[#A9B9CE]"
+              className="rounded-xl border border-slate-200 px-4 py-2 text-xs text-[#475569]"
             >
               Cancel
             </button>
@@ -248,30 +248,30 @@ export const ServicesAdminPanel: React.FC<{
         {services.map((srv) => (
           <div
             key={srv._id || srv.slug}
-            className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#A9B9CE]/15 bg-[#0B1D35] p-4"
+            className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm"
           >
             <div>
               <div className="flex items-center gap-2.5">
-                <span className="font-display text-sm font-bold text-[#F8FAFC]">
+                <span className="font-display text-sm font-bold text-[#14243B]">
                   {srv.title}
                 </span>
                 <span
                   className={`rounded-full px-2 py-0.5 text-[10px] font-semibold ${
                     srv.active
-                      ? 'bg-emerald-500/15 text-emerald-300'
-                      : 'bg-slate-500/20 text-[#A9B9CE]'
+                      ? 'bg-emerald-50 text-emerald-700'
+                      : 'bg-slate-100 text-[#475569]'
                   }`}
                 >
                   {srv.active ? 'Active' : 'Hidden'}
                 </span>
               </div>
-              <p className="mt-1 text-xs text-[#A9B9CE]">{srv.description}</p>
+              <p className="mt-1 text-xs text-[#475569]">{srv.description}</p>
             </div>
             <div className="flex items-center gap-2">
               <button
                 type="button"
                 onClick={() => toggleActive(srv)}
-                className="inline-flex items-center gap-1 rounded-lg border border-[#A9B9CE]/20 px-3 py-1.5 text-xs text-[#A9B9CE] hover:text-[#F8FAFC]"
+                className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-3 py-1.5 text-xs text-[#475569] hover:text-[#14243B]"
               >
                 {srv.active ? <EyeOff className="h-3.5 w-3.5" /> : <Eye className="h-3.5 w-3.5" />}
                 <span>{srv.active ? 'Hide' : 'Activate'}</span>
@@ -279,7 +279,7 @@ export const ServicesAdminPanel: React.FC<{
               <button
                 type="button"
                 onClick={() => setEditing(srv)}
-                className="rounded-lg border border-[#3B82F6]/30 px-3 py-1.5 text-xs text-[#22D3EE]"
+                className="rounded-lg border border-[#2563EB]/25 bg-[#EFF6FF] px-3 py-1.5 text-xs font-medium text-[#2563EB]"
               >
                 Edit
               </button>
@@ -287,7 +287,7 @@ export const ServicesAdminPanel: React.FC<{
                 type="button"
                 onClick={() => handleDelete(srv._id)}
                 aria-label={`Delete ${srv.title}`}
-                className="rounded-lg border border-rose-500/30 p-1.5 text-rose-400 hover:bg-rose-500/10"
+                className="rounded-lg border border-rose-200 p-1.5 text-rose-600 hover:bg-rose-50"
               >
                 <Trash2 className="h-3.5 w-3.5" />
               </button>
@@ -368,17 +368,17 @@ export const ProjectsAdminPanel: React.FC<{
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h2 className="font-display text-xl font-bold text-[#F8FAFC]">
+          <h2 className="font-display text-xl font-bold text-[#14243B]">
             Manage Projects
           </h2>
-          <p className="text-xs text-[#A9B9CE]">
+          <p className="text-xs text-[#475569]">
             Publish real client projects or keep sample demonstrations clearly labeled.
           </p>
         </div>
         <button
           type="button"
           onClick={openNew}
-          className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#2563EB] to-[#22D3EE] px-4 py-2 text-xs font-semibold text-[#F8FAFC]"
+          className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#2563EB] to-[#0891B2] px-4 py-2 text-xs font-semibold text-white"
         >
           <Plus className="h-4 w-4" /> Add Project
         </button>
@@ -387,11 +387,11 @@ export const ProjectsAdminPanel: React.FC<{
       {editing && (
         <form
           onSubmit={handleSave}
-          className="space-y-4 rounded-2xl border border-[#22D3EE]/35 bg-[#102743]/70 p-5"
+          className="space-y-4 rounded-2xl border border-[#2563EB]/25 bg-white p-5 shadow-sm"
         >
           <div className="grid gap-4 sm:grid-cols-2">
             <div>
-              <label className="mb-1 block text-xs text-[#A9B9CE]">Title *</label>
+              <label className="mb-1 block text-xs font-medium text-[#475569]">Title *</label>
               <input
                 required
                 value={editing.title || ''}
@@ -406,7 +406,7 @@ export const ProjectsAdminPanel: React.FC<{
               />
             </div>
             <div>
-              <label className="mb-1 block text-xs text-[#A9B9CE]">Category *</label>
+              <label className="mb-1 block text-xs font-medium text-[#475569]">Category *</label>
               <input
                 required
                 value={editing.category || ''}
@@ -418,7 +418,7 @@ export const ProjectsAdminPanel: React.FC<{
 
           <div className="grid gap-4 sm:grid-cols-2">
             <div>
-              <label className="mb-1 block text-xs text-[#A9B9CE]">Slug *</label>
+              <label className="mb-1 block text-xs font-medium text-[#475569]">Slug *</label>
               <input
                 required
                 value={editing.slug || ''}
@@ -427,7 +427,7 @@ export const ProjectsAdminPanel: React.FC<{
               />
             </div>
             <div>
-              <label className="mb-1 block text-xs text-[#A9B9CE]">Thumbnail URL *</label>
+              <label className="mb-1 block text-xs font-medium text-[#475569]">Thumbnail URL *</label>
               <input
                 required
                 value={editing.thumbnail || ''}
@@ -438,7 +438,7 @@ export const ProjectsAdminPanel: React.FC<{
           </div>
 
           <div>
-            <label className="mb-1 block text-xs text-[#A9B9CE]">Description *</label>
+            <label className="mb-1 block text-xs font-medium text-[#475569]">Description *</label>
             <textarea
               required
               rows={2}
@@ -450,7 +450,7 @@ export const ProjectsAdminPanel: React.FC<{
 
           <div className="grid gap-4 sm:grid-cols-2">
             <div>
-              <label className="mb-1 block text-xs text-[#A9B9CE]">Challenge *</label>
+              <label className="mb-1 block text-xs font-medium text-[#475569]">Challenge *</label>
               <textarea
                 required
                 rows={3}
@@ -460,7 +460,7 @@ export const ProjectsAdminPanel: React.FC<{
               />
             </div>
             <div>
-              <label className="mb-1 block text-xs text-[#A9B9CE]">Solution *</label>
+              <label className="mb-1 block text-xs font-medium text-[#475569]">Solution *</label>
               <textarea
                 required
                 rows={3}
@@ -473,7 +473,7 @@ export const ProjectsAdminPanel: React.FC<{
 
           <div className="grid gap-4 sm:grid-cols-2">
             <div>
-              <label className="mb-1 block text-xs text-[#A9B9CE]">
+              <label className="mb-1 block text-xs font-medium text-[#475569]">
                 Technologies (comma-separated)
               </label>
               <input
@@ -491,7 +491,7 @@ export const ProjectsAdminPanel: React.FC<{
               />
             </div>
             <div>
-              <label className="mb-1 block text-xs text-[#A9B9CE]">
+              <label className="mb-1 block text-xs font-medium text-[#475569]">
                 Features (comma-separated)
               </label>
               <input
@@ -511,7 +511,7 @@ export const ProjectsAdminPanel: React.FC<{
           </div>
 
           <div className="flex flex-wrap gap-6">
-            <label className="flex items-center gap-2 text-xs text-[#F8FAFC]">
+            <label className="flex items-center gap-2 text-xs text-[#14243B]">
               <input
                 type="checkbox"
                 checked={Boolean(editing.published)}
@@ -519,7 +519,7 @@ export const ProjectsAdminPanel: React.FC<{
               />
               <span>Published</span>
             </label>
-            <label className="flex items-center gap-2 text-xs text-[#F8FAFC]">
+            <label className="flex items-center gap-2 text-xs text-[#14243B]">
               <input
                 type="checkbox"
                 checked={Boolean(editing.featured)}
@@ -527,7 +527,7 @@ export const ProjectsAdminPanel: React.FC<{
               />
               <span>Featured</span>
             </label>
-            <label className="flex items-center gap-2 text-xs text-[#F8FAFC]">
+            <label className="flex items-center gap-2 text-xs text-[#14243B]">
               <input
                 type="checkbox"
                 checked={Boolean(editing.isSample)}
@@ -548,7 +548,7 @@ export const ProjectsAdminPanel: React.FC<{
             <button
               type="button"
               onClick={() => setEditing(null)}
-              className="rounded-xl border border-[#A9B9CE]/20 px-4 py-2 text-xs text-[#A9B9CE]"
+              className="rounded-xl border border-slate-200 px-4 py-2 text-xs text-[#475569]"
             >
               Cancel
             </button>
@@ -560,29 +560,29 @@ export const ProjectsAdminPanel: React.FC<{
         {projects.map((proj) => (
           <div
             key={proj._id || proj.slug}
-            className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#A9B9CE]/15 bg-[#0B1D35] p-4"
+            className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm"
           >
             <div>
               <div className="flex flex-wrap items-center gap-2">
-                <span className="font-display text-sm font-bold text-[#F8FAFC]">
+                <span className="font-display text-sm font-bold text-[#14243B]">
                   {proj.title}
                 </span>
-                <span className="rounded-full bg-[#102743] px-2.5 py-0.5 text-[10px] text-[#22D3EE]">
+                <span className="rounded-full bg-[#EFF6FF] px-2.5 py-0.5 text-[10px] font-semibold text-[#2563EB]">
                   {proj.category}
                 </span>
                 {proj.isSample && (
-                  <span className="rounded-full bg-amber-500/15 px-2 py-0.5 text-[10px] text-amber-300">
+                  <span className="rounded-full bg-amber-50 px-2 py-0.5 text-[10px] font-medium text-amber-700">
                     Sample Demo
                   </span>
                 )}
               </div>
-              <p className="mt-1 text-xs text-[#A9B9CE]">{proj.description}</p>
+              <p className="mt-1 text-xs text-[#475569]">{proj.description}</p>
             </div>
             <div className="flex items-center gap-2">
               <button
                 type="button"
                 onClick={() => setEditing(proj)}
-                className="rounded-lg border border-[#3B82F6]/30 px-3 py-1.5 text-xs text-[#22D3EE]"
+                className="rounded-lg border border-[#2563EB]/25 bg-[#EFF6FF] px-3 py-1.5 text-xs font-medium text-[#2563EB]"
               >
                 Edit
               </button>
@@ -590,7 +590,7 @@ export const ProjectsAdminPanel: React.FC<{
                 type="button"
                 onClick={() => handleDelete(proj._id)}
                 aria-label={`Delete ${proj.title}`}
-                className="rounded-lg border border-rose-500/30 p-1.5 text-rose-400 hover:bg-rose-500/10"
+                className="rounded-lg border border-rose-200 p-1.5 text-rose-600 hover:bg-rose-50"
               >
                 <Trash2 className="h-3.5 w-3.5" />
               </button>
@@ -643,7 +643,7 @@ export const FaqsAdminPanel: React.FC<{
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between">
-        <h2 className="font-display text-xl font-bold text-[#F8FAFC]">Manage FAQs</h2>
+        <h2 className="font-display text-xl font-bold text-[#14243B]">Manage FAQs</h2>
         <button
           type="button"
           onClick={() =>
@@ -655,7 +655,7 @@ export const FaqsAdminPanel: React.FC<{
               active: true,
             })
           }
-          className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#2563EB] to-[#22D3EE] px-4 py-2 text-xs font-semibold text-[#F8FAFC]"
+          className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#2563EB] to-[#0891B2] px-4 py-2 text-xs font-semibold text-white"
         >
           <Plus className="h-4 w-4" /> Add FAQ
         </button>
@@ -664,11 +664,11 @@ export const FaqsAdminPanel: React.FC<{
       {editing && (
         <form
           onSubmit={handleSave}
-          className="space-y-4 rounded-2xl border border-[#22D3EE]/35 bg-[#102743]/70 p-5"
+          className="space-y-4 rounded-2xl border border-[#2563EB]/25 bg-white p-5 shadow-sm"
         >
           <div className="grid gap-4 sm:grid-cols-2">
             <div>
-              <label className="mb-1 block text-xs text-[#A9B9CE]">Question *</label>
+              <label className="mb-1 block text-xs font-medium text-[#475569]">Question *</label>
               <input
                 required
                 value={editing.question || ''}
@@ -677,7 +677,7 @@ export const FaqsAdminPanel: React.FC<{
               />
             </div>
             <div>
-              <label className="mb-1 block text-xs text-[#A9B9CE]">Category *</label>
+              <label className="mb-1 block text-xs font-medium text-[#475569]">Category *</label>
               <input
                 required
                 value={editing.category || ''}
@@ -687,7 +687,7 @@ export const FaqsAdminPanel: React.FC<{
             </div>
           </div>
           <div>
-            <label className="mb-1 block text-xs text-[#A9B9CE]">Answer *</label>
+            <label className="mb-1 block text-xs font-medium text-[#475569]">Answer *</label>
             <textarea
               required
               rows={3}
@@ -696,7 +696,7 @@ export const FaqsAdminPanel: React.FC<{
               className={inputStyle}
             />
           </div>
-          <label className="flex items-center gap-2 text-xs text-[#F8FAFC]">
+          <label className="flex items-center gap-2 text-xs text-[#14243B]">
             <input
               type="checkbox"
               checked={Boolean(editing.active)}
@@ -714,7 +714,7 @@ export const FaqsAdminPanel: React.FC<{
             <button
               type="button"
               onClick={() => setEditing(null)}
-              className="rounded-xl border border-[#A9B9CE]/20 px-4 py-2 text-xs text-[#A9B9CE]"
+              className="rounded-xl border border-slate-200 px-4 py-2 text-xs text-[#475569]"
             >
               Cancel
             </button>
@@ -726,29 +726,29 @@ export const FaqsAdminPanel: React.FC<{
         {faqs.map((faq) => (
           <div
             key={faq._id || faq.question}
-            className="flex items-start justify-between gap-4 rounded-2xl border border-[#A9B9CE]/15 bg-[#0B1D35] p-4"
+            className="flex items-start justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm"
           >
             <div>
-              <span className="text-[11px] font-mono text-[#22D3EE]">
+              <span className="text-[11px] font-mono font-semibold text-[#2563EB]">
                 {faq.category} {faq.active ? '' : '(Hidden)'}
               </span>
-              <p className="mt-1 font-display text-sm font-bold text-[#F8FAFC]">
+              <p className="mt-1 font-display text-sm font-bold text-[#14243B]">
                 {faq.question}
               </p>
-              <p className="mt-1 text-xs text-[#A9B9CE]">{faq.answer}</p>
+              <p className="mt-1 text-xs text-[#475569]">{faq.answer}</p>
             </div>
             <div className="flex shrink-0 items-center gap-2">
               <button
                 type="button"
                 onClick={() => setEditing(faq)}
-                className="rounded-lg border border-[#3B82F6]/30 px-3 py-1.5 text-xs text-[#22D3EE]"
+                className="rounded-lg border border-[#2563EB]/25 bg-[#EFF6FF] px-3 py-1.5 text-xs font-medium text-[#2563EB]"
               >
                 Edit
               </button>
               <button
                 type="button"
                 onClick={() => handleDelete(faq._id)}
-                className="rounded-lg border border-rose-500/30 p-1.5 text-rose-400"
+                className="rounded-lg border border-rose-200 p-1.5 text-rose-600"
               >
                 <Trash2 className="h-3.5 w-3.5" />
               </button>
@@ -813,10 +813,10 @@ export const TestimonialsAdminPanel: React.FC<{
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="font-display text-xl font-bold text-[#F8FAFC]">
+          <h2 className="font-display text-xl font-bold text-[#14243B]">
             Manage Testimonials
           </h2>
-          <p className="text-xs text-[#A9B9CE]">
+          <p className="text-xs text-[#475569]">
             Approve genuine client testimonials or hide development placeholders.
           </p>
         </div>
@@ -833,7 +833,7 @@ export const TestimonialsAdminPanel: React.FC<{
               order: testimonials.length + 1,
             })
           }
-          className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#2563EB] to-[#22D3EE] px-4 py-2 text-xs font-semibold text-[#F8FAFC]"
+          className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#2563EB] to-[#0891B2] px-4 py-2 text-xs font-semibold text-white"
         >
           <Plus className="h-4 w-4" /> Add Testimonial
         </button>
@@ -842,11 +842,11 @@ export const TestimonialsAdminPanel: React.FC<{
       {editing && (
         <form
           onSubmit={handleSave}
-          className="space-y-4 rounded-2xl border border-[#22D3EE]/35 bg-[#102743]/70 p-5"
+          className="space-y-4 rounded-2xl border border-[#2563EB]/25 bg-white p-5 shadow-sm"
         >
           <div className="grid gap-4 sm:grid-cols-3">
             <div>
-              <label className="mb-1 block text-xs text-[#A9B9CE]">Client Name *</label>
+              <label className="mb-1 block text-xs font-medium text-[#475569]">Client Name *</label>
               <input
                 required
                 value={editing.clientName || ''}
@@ -855,7 +855,7 @@ export const TestimonialsAdminPanel: React.FC<{
               />
             </div>
             <div>
-              <label className="mb-1 block text-xs text-[#A9B9CE]">Designation *</label>
+              <label className="mb-1 block text-xs font-medium text-[#475569]">Designation *</label>
               <input
                 required
                 value={editing.designation || ''}
@@ -864,7 +864,7 @@ export const TestimonialsAdminPanel: React.FC<{
               />
             </div>
             <div>
-              <label className="mb-1 block text-xs text-[#A9B9CE]">Company *</label>
+              <label className="mb-1 block text-xs font-medium text-[#475569]">Company *</label>
               <input
                 required
                 value={editing.company || ''}
@@ -874,7 +874,7 @@ export const TestimonialsAdminPanel: React.FC<{
             </div>
           </div>
           <div>
-            <label className="mb-1 block text-xs text-[#A9B9CE]">Review Quote *</label>
+            <label className="mb-1 block text-xs font-medium text-[#475569]">Review Quote *</label>
             <textarea
               required
               rows={3}
@@ -884,7 +884,7 @@ export const TestimonialsAdminPanel: React.FC<{
             />
           </div>
           <div className="flex gap-6">
-            <label className="flex items-center gap-2 text-xs text-[#F8FAFC]">
+            <label className="flex items-center gap-2 text-xs text-[#14243B]">
               <input
                 type="checkbox"
                 checked={Boolean(editing.approved)}
@@ -892,7 +892,7 @@ export const TestimonialsAdminPanel: React.FC<{
               />
               <span>Approved for public site</span>
             </label>
-            <label className="flex items-center gap-2 text-xs text-[#F8FAFC]">
+            <label className="flex items-center gap-2 text-xs text-[#14243B]">
               <input
                 type="checkbox"
                 checked={Boolean(editing.isSample)}
@@ -911,7 +911,7 @@ export const TestimonialsAdminPanel: React.FC<{
             <button
               type="button"
               onClick={() => setEditing(null)}
-              className="rounded-xl border border-[#A9B9CE]/20 px-4 py-2 text-xs text-[#A9B9CE]"
+              className="rounded-xl border border-slate-200 px-4 py-2 text-xs text-[#475569]"
             >
               Cancel
             </button>
@@ -923,32 +923,32 @@ export const TestimonialsAdminPanel: React.FC<{
         {testimonials.map((t) => (
           <div
             key={t._id || t.clientName}
-            className="flex flex-wrap items-start justify-between gap-4 rounded-2xl border border-[#A9B9CE]/15 bg-[#0B1D35] p-4"
+            className="flex flex-wrap items-start justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm"
           >
             <div className="max-w-2xl">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="font-display text-sm font-bold text-[#F8FAFC]">
+                <span className="font-display text-sm font-bold text-[#14243B]">
                   {t.clientName}
                 </span>
-                <span className="text-xs text-[#A9B9CE]">
+                <span className="text-xs text-[#475569]">
                   ({t.designation}, {t.company})
                 </span>
                 <span
                   className={`rounded-full px-2 py-0.5 text-[10px] font-semibold ${
                     t.approved
-                      ? 'bg-emerald-500/15 text-emerald-300'
-                      : 'bg-slate-500/20 text-[#A9B9CE]'
+                      ? 'bg-emerald-50 text-emerald-700'
+                      : 'bg-slate-100 text-[#475569]'
                   }`}
                 >
                   {t.approved ? 'Approved' : 'Hidden'}
                 </span>
                 {t.isSample && (
-                  <span className="rounded-full bg-amber-500/15 px-2 py-0.5 text-[10px] text-amber-300">
+                  <span className="rounded-full bg-amber-50 px-2 py-0.5 text-[10px] font-medium text-amber-700">
                     Placeholder
                   </span>
                 )}
               </div>
-              <p className="mt-1.5 text-xs leading-relaxed text-[#A9B9CE]">
+              <p className="mt-1.5 text-xs leading-relaxed text-[#475569]">
                 &ldquo;{t.review}&rdquo;
               </p>
             </div>
@@ -956,7 +956,7 @@ export const TestimonialsAdminPanel: React.FC<{
               <button
                 type="button"
                 onClick={() => toggleApprove(t)}
-                className="inline-flex items-center gap-1 rounded-lg border border-[#A9B9CE]/20 px-3 py-1.5 text-xs text-[#A9B9CE] hover:text-[#F8FAFC]"
+                className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-3 py-1.5 text-xs text-[#475569] hover:text-[#14243B]"
               >
                 <Check className="h-3.5 w-3.5" />
                 <span>{t.approved ? 'Hide' : 'Approve'}</span>
@@ -964,14 +964,14 @@ export const TestimonialsAdminPanel: React.FC<{
               <button
                 type="button"
                 onClick={() => setEditing(t)}
-                className="rounded-lg border border-[#3B82F6]/30 px-3 py-1.5 text-xs text-[#22D3EE]"
+                className="rounded-lg border border-[#2563EB]/25 bg-[#EFF6FF] px-3 py-1.5 text-xs font-medium text-[#2563EB]"
               >
                 Edit
               </button>
               <button
                 type="button"
                 onClick={() => handleDelete(t._id)}
-                className="rounded-lg border border-rose-500/30 p-1.5 text-rose-400"
+                className="rounded-lg border border-rose-200 p-1.5 text-rose-600"
               >
                 <Trash2 className="h-3.5 w-3.5" />
               </button>

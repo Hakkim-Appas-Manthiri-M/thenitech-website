@@ -10,12 +10,14 @@ import type { FaqItem } from '@/types';
 export const FaqSection: React.FC<{ faqs: FaqItem[] }> = ({ faqs }) => {
   const [openIdx, setOpenIdx] = useState<number | null>(0);
 
+  if (!Array.isArray(faqs) || faqs.length === 0) return null;
+
   return (
     <section className="relative bg-[#F3F7FC] py-24 text-[#14243B]">
       <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
         <div className="text-center">
           <Reveal>
-            <span className="inline-flex items-center rounded-full border border-[#2563EB]/25 bg-[#2563EB]/10 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-[#2563EB]">
+            <span className="inline-flex items-center rounded-full border border-[#2563EB]/20 bg-white px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-[#2563EB] shadow-sm">
               Frequently Asked Questions
             </span>
           </Reveal>
@@ -33,13 +35,13 @@ export const FaqSection: React.FC<{ faqs: FaqItem[] }> = ({ faqs }) => {
             const panelId = `faq-panel-${idx}`;
             return (
               <Reveal key={faq.question} delay={Math.min(idx * 0.04, 0.25)}>
-                <div className="overflow-hidden rounded-2xl border border-[#14243B]/10 bg-white shadow-sm">
+                <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
                   <button
                     type="button"
                     aria-expanded={isOpen}
                     aria-controls={panelId}
                     onClick={() => setOpenIdx(isOpen ? null : idx)}
-                    className="flex w-full items-center justify-between gap-4 px-6 py-5 text-left transition-colors hover:bg-[#F3F7FC]/60"
+                    className="flex w-full items-center justify-between gap-4 px-6 py-5 text-left transition-colors hover:bg-[#F8FAFC]"
                   >
                     <div>
                       <span className="block text-[11px] font-semibold uppercase tracking-wider text-[#2563EB]">
@@ -66,7 +68,7 @@ export const FaqSection: React.FC<{ faqs: FaqItem[] }> = ({ faqs }) => {
                         transition={{ duration: 0.24 }}
                         className="overflow-hidden"
                       >
-                        <div className="border-t border-[#14243B]/10 px-6 py-4 text-sm leading-relaxed text-[#475569] sm:text-base">
+                        <div className="border-t border-slate-100 px-6 py-4 text-sm leading-relaxed text-[#475569] sm:text-base">
                           {faq.answer}
                         </div>
                       </motion.div>

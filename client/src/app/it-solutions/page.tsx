@@ -79,19 +79,19 @@ export default async function ItSolutionsPage() {
 
   return (
     <>
-      <section className="relative overflow-hidden bg-[#071426] pt-32 pb-20">
-        <div className="bg-tech-grid pointer-events-none absolute inset-0 opacity-60" />
+      <section className="relative overflow-hidden bg-gradient-to-b from-[#F8FAFC] to-[#F3F7FC] pt-32 pb-20">
+        <div className="bg-tech-grid-light pointer-events-none absolute inset-0 opacity-75" />
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <span className="inline-flex items-center rounded-full border border-[#22D3EE]/30 bg-[#0B1D35] px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-[#22D3EE]">
+          <span className="inline-flex items-center rounded-full border border-[#2563EB]/20 bg-white px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-[#2563EB] shadow-sm">
             IT Solutions
           </span>
           <StaggeredHeading
             text="Strategic Technology Systems Designed for Real Operations."
             highlightWords={['Strategic', 'Technology', 'Real', 'Operations']}
             as="h1"
-            className="mt-5 max-w-4xl font-display text-4xl font-extrabold leading-tight text-[#F8FAFC] sm:text-5xl"
+            className="mt-5 max-w-4xl font-display text-4xl font-extrabold leading-tight text-[#14243B] sm:text-5xl"
           />
-          <p className="mt-5 max-w-3xl text-base leading-relaxed text-[#A9B9CE] sm:text-lg">
+          <p className="mt-5 max-w-3xl text-base leading-relaxed text-[#475569] sm:text-lg">
             Beyond individual websites or scripts, we architect cohesive IT solutions
             that connect user experience, business logic, cloud infrastructure, and
             automation into one dependable system.
@@ -99,7 +99,7 @@ export default async function ItSolutionsPage() {
         </div>
       </section>
 
-      <section className="bg-[#F3F7FC] py-20 text-[#14243B]">
+      <section className="bg-white py-20 text-[#14243B]">
         <div className="mx-auto max-w-7xl space-y-8 px-4 sm:px-6 lg:px-8">
           {SOLUTION_PILLARS.map((pillar) => {
             const Icon = pillar.icon;
@@ -107,11 +107,11 @@ export default async function ItSolutionsPage() {
               <article
                 key={pillar.id}
                 id={pillar.id}
-                className="scroll-mt-28 grid items-center gap-8 rounded-3xl border border-[#14243B]/10 bg-white p-7 shadow-sm sm:p-10 lg:grid-cols-12"
+                className="scroll-mt-28 grid items-center gap-8 rounded-3xl border border-slate-200 bg-[#F8FAFC] p-7 shadow-sm sm:p-10 lg:grid-cols-12"
               >
                 <div className="lg:col-span-6">
                   <div className="flex items-center gap-3">
-                    <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#2563EB]/10 text-[#2563EB]">
+                    <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#EFF6FF] text-[#2563EB]">
                       <Icon className="h-5 w-5" />
                     </span>
                     <span className="text-xs font-mono font-semibold uppercase tracking-wider text-[#2563EB]">
@@ -140,7 +140,7 @@ export default async function ItSolutionsPage() {
                     {pillar.points.map((pt) => (
                       <li
                         key={pt}
-                        className="flex items-start gap-2.5 rounded-2xl border border-[#14243B]/10 bg-[#F3F7FC] p-4 text-sm font-medium text-[#14243B]"
+                        className="flex items-start gap-2.5 rounded-2xl border border-slate-200 bg-white p-4 text-sm font-medium text-[#14243B]"
                       >
                         <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#2563EB]" />
                         <span>{pt}</span>

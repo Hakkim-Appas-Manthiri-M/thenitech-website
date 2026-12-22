@@ -7,30 +7,39 @@ import { useMediaMotionPreferences } from '@/hooks/useMediaMotionPreferences';
 export const SmoothScrollProvider: React.FC<{ children: React.ReactNode }> = ({
   children,
 }) => {
-  const { prefersReducedMotion } = useMediaMotionPreferences();
+  const { prefersReducedMotion, isDesktopPointer } = useMediaMotionPreferences();
 
   useEffect(() => {
-    if (prefersReducedMotion) return;
+    if (prefersReducedMotion || !isDesktopPointer) return;
 
-    const lenis = new Lenis({
-      duration: 1.05,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      smoothWheel: true,
-      touchMultiplier: 1.2,
-    });
-
+    let lenis: Lenis | null = null;
     let frameId = 0;
-    const raf = (time: number) => {
-      lenis.raf(time);
+
+    try {
+      lenis = new Lenis({
+        duration: 1.0,
+        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+        smoothWheel: true,
+      });
+
+      const raf = (time: number) => {
+        lenis?.raf(time);
+        frameId = requestAnimationFrame(raf);
+      };
       frameId = requestAnimationFrame(raf);
-    };
-    frameId = requestAnimationFrame(raf);
+    } catch {
+      // Fall back to native scrolling gracefully if Lenis fails on any browser
+    }
 
     return () => {
-      cancelAnimationFrame(frameId);
-      lenis.destroy();
+      if (frameId) cancelAnimationFrame(frameId);
+      try {
+        lenis?.destroy();
+      } catch {
+        // Ignore cleanup errors
+      }
     };
-  }, [prefersReducedMotion]);
+  }, [prefersReducedMotion, isDesktopPointer]);
 
   return <>{children}</>;
 };

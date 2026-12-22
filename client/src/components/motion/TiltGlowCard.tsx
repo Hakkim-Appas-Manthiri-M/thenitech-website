@@ -14,7 +14,7 @@ interface TiltGlowCardProps {
 export const TiltGlowCard: React.FC<TiltGlowCardProps> = ({
   children,
   className,
-  glowColor = 'rgba(34, 211, 238, 0.16)',
+  glowColor = 'rgba(37, 99, 235, 0.1)',
 }) => {
   const cardRef = useRef<HTMLDivElement>(null);
   const { prefersReducedMotion, isDesktopPointer } = useMediaMotionPreferences();
@@ -28,8 +28,8 @@ export const TiltGlowCard: React.FC<TiltGlowCardProps> = ({
     const yPct = (e.clientY - rect.top) / rect.height;
 
     setTilt({
-      rotateX: (0.5 - yPct) * 6,
-      rotateY: (xPct - 0.5) * 6,
+      rotateX: (0.5 - yPct) * 5,
+      rotateY: (xPct - 0.5) * 5,
     });
     setSpot({
       x: xPct * 100,

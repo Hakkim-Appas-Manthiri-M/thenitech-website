@@ -41,7 +41,7 @@ export const InquiryForm: React.FC<InquiryFormProps> = ({
   services,
   inquiryType = 'contact',
   defaultService = '',
-  variant = 'dark',
+  variant = 'light',
 }) => {
   const [serverError, setServerError] = useState<string | null>(null);
   const [successMessage, setSuccessMessage] = useState<string | null>(null);
@@ -106,7 +106,8 @@ export const InquiryForm: React.FC<InquiryFormProps> = ({
     : 'block text-xs font-semibold uppercase tracking-wider text-[#334155]';
   const inputClass = isDark
     ? 'mt-2 w-full rounded-xl border border-[#A9B9CE]/20 bg-[#071426]/85 px-4 py-3 text-sm text-[#F8FAFC] placeholder-[#A9B9CE]/50 transition-colors focus:border-[#22D3EE] focus:outline-none'
-    : 'mt-2 w-full rounded-xl border border-[#14243B]/15 bg-white px-4 py-3 text-sm text-[#14243B] placeholder-[#64748B] transition-colors focus:border-[#2563EB] focus:outline-none';
+    : 'mt-2 w-full rounded-xl border border-slate-200 bg-[#F8FAFC] px-4 py-3 text-sm text-[#14243B] placeholder-[#64748B] transition-colors focus:border-[#2563EB] focus:bg-white focus:outline-none';
+  const optionClass = isDark ? 'bg-[#071426] text-[#F8FAFC]' : 'bg-white text-[#14243B]';
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-5">
@@ -125,11 +126,11 @@ export const InquiryForm: React.FC<InquiryFormProps> = ({
       {successMessage && (
         <div
           role="status"
-          className="flex items-start gap-3 rounded-2xl border border-emerald-400/35 bg-emerald-500/10 p-4 text-sm text-emerald-200"
+          className="flex items-start gap-3 rounded-2xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-900"
         >
-          <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-400" />
+          <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600" />
           <div>
-            <p className="font-semibold text-emerald-300">Request Submitted</p>
+            <p className="font-semibold text-emerald-800">Request Submitted</p>
             <p className="mt-1 leading-relaxed">{successMessage}</p>
           </div>
         </div>
@@ -138,11 +139,11 @@ export const InquiryForm: React.FC<InquiryFormProps> = ({
       {serverError && (
         <div
           role="alert"
-          className="flex items-start gap-3 rounded-2xl border border-rose-400/35 bg-rose-500/10 p-4 text-sm text-rose-200"
+          className="flex items-start gap-3 rounded-2xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-900"
         >
-          <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-rose-400" />
+          <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-rose-600" />
           <div>
-            <p className="font-semibold text-rose-300">Submission Notice</p>
+            <p className="font-semibold text-rose-800">Submission Notice</p>
             <p className="mt-1 leading-relaxed">{serverError}</p>
           </div>
         </div>
@@ -161,7 +162,7 @@ export const InquiryForm: React.FC<InquiryFormProps> = ({
             className={inputClass}
           />
           {errors.name && (
-            <p className="mt-1.5 text-xs text-rose-400">{errors.name.message}</p>
+            <p className="mt-1.5 text-xs text-rose-600">{errors.name.message}</p>
           )}
         </div>
 
@@ -177,7 +178,7 @@ export const InquiryForm: React.FC<InquiryFormProps> = ({
             className={inputClass}
           />
           {errors.email && (
-            <p className="mt-1.5 text-xs text-rose-400">{errors.email.message}</p>
+            <p className="mt-1.5 text-xs text-rose-600">{errors.email.message}</p>
           )}
         </div>
       </div>
@@ -195,7 +196,7 @@ export const InquiryForm: React.FC<InquiryFormProps> = ({
             className={inputClass}
           />
           {errors.phone && (
-            <p className="mt-1.5 text-xs text-rose-400">{errors.phone.message}</p>
+            <p className="mt-1.5 text-xs text-rose-600">{errors.phone.message}</p>
           )}
         </div>
 
@@ -220,16 +221,16 @@ export const InquiryForm: React.FC<InquiryFormProps> = ({
           </label>
           <select id="service" {...register('service')} className={inputClass}>
             {services.map((srv) => (
-              <option key={srv.slug} value={srv.title} className="bg-[#071426] text-[#F8FAFC]">
+              <option key={srv.slug} value={srv.title} className={optionClass}>
                 {srv.title}
               </option>
             ))}
-            <option value="Custom IT Consultation" className="bg-[#071426] text-[#F8FAFC]">
+            <option value="Custom IT Consultation" className={optionClass}>
               Custom IT Consultation
             </option>
           </select>
           {errors.service && (
-            <p className="mt-1.5 text-xs text-rose-400">{errors.service.message}</p>
+            <p className="mt-1.5 text-xs text-rose-600">{errors.service.message}</p>
           )}
         </div>
 
@@ -238,19 +239,19 @@ export const InquiryForm: React.FC<InquiryFormProps> = ({
             Project Budget (Optional)
           </label>
           <select id="budget" {...register('budget')} className={inputClass}>
-            <option value="" className="bg-[#071426] text-[#F8FAFC]">
+            <option value="" className={optionClass}>
               Prefer to discuss
             </option>
-            <option value="Under $5,000" className="bg-[#071426] text-[#F8FAFC]">
+            <option value="Under $5,000" className={optionClass}>
               Under $5,000
             </option>
-            <option value="$5,000 – $15,000" className="bg-[#071426] text-[#F8FAFC]">
+            <option value="$5,000 – $15,000" className={optionClass}>
               $5,000 – $15,000
             </option>
-            <option value="$15,000 – $40,000" className="bg-[#071426] text-[#F8FAFC]">
+            <option value="$15,000 – $40,000" className={optionClass}>
               $15,000 – $40,000
             </option>
-            <option value="$40,000+" className="bg-[#071426] text-[#F8FAFC]">
+            <option value="$40,000+" className={optionClass}>
               $40,000+
             </option>
           </select>
@@ -261,19 +262,19 @@ export const InquiryForm: React.FC<InquiryFormProps> = ({
             Project Timeline (Optional)
           </label>
           <select id="timeline" {...register('timeline')} className={inputClass}>
-            <option value="" className="bg-[#071426] text-[#F8FAFC]">
+            <option value="" className={optionClass}>
               Flexible / Exploring
             </option>
-            <option value="Immediate (2–4 weeks)" className="bg-[#071426] text-[#F8FAFC]">
+            <option value="Immediate (2–4 weeks)" className={optionClass}>
               Immediate (2–4 weeks)
             </option>
-            <option value="1–3 months" className="bg-[#071426] text-[#F8FAFC]">
+            <option value="1–3 months" className={optionClass}>
               1–3 months
             </option>
-            <option value="3–6 months" className="bg-[#071426] text-[#F8FAFC]">
+            <option value="3–6 months" className={optionClass}>
               3–6 months
             </option>
-            <option value="Ongoing partnership" className="bg-[#071426] text-[#F8FAFC]">
+            <option value="Ongoing partnership" className={optionClass}>
               Ongoing partnership
             </option>
           </select>
@@ -292,7 +293,7 @@ export const InquiryForm: React.FC<InquiryFormProps> = ({
           className={inputClass}
         />
         {errors.message && (
-          <p className="mt-1.5 text-xs text-rose-400">{errors.message.message}</p>
+          <p className="mt-1.5 text-xs text-rose-600">{errors.message.message}</p>
         )}
       </div>
 
@@ -301,26 +302,26 @@ export const InquiryForm: React.FC<InquiryFormProps> = ({
           <input
             type="checkbox"
             {...register('consent')}
-            className="mt-1 h-4 w-4 rounded border-[#A9B9CE]/30 bg-[#071426] text-[#22D3EE] focus:ring-[#22D3EE]"
+            className="mt-1 h-4 w-4 rounded border-slate-300 text-[#2563EB] focus:ring-[#2563EB]"
           />
           <span className={isDark ? 'text-xs text-[#A9B9CE]' : 'text-xs text-[#475569]'}>
             I agree to TheniTech storing and reviewing my inquiry details in accordance
             with the{' '}
-            <Link href="/privacy-policy" className="text-[#22D3EE] underline">
+            <Link href="/privacy-policy" className="font-medium text-[#2563EB] underline">
               Privacy Policy
             </Link>
             .
           </span>
         </label>
         {errors.consent && (
-          <p className="mt-1.5 text-xs text-rose-400">{errors.consent.message}</p>
+          <p className="mt-1.5 text-xs text-rose-600">{errors.consent.message}</p>
         )}
       </div>
 
       <button
         type="submit"
         disabled={isSubmitting}
-        className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#2563EB] to-[#22D3EE] px-7 py-3.5 text-sm font-semibold text-[#F8FAFC] shadow-glow-blue transition-all hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
+        className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#2563EB] to-[#0891B2] px-7 py-3.5 text-sm font-semibold text-white shadow-[0_12px_24px_-8px_rgba(37,99,235,0.45)] transition-all hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
       >
         {isSubmitting ? (
           <>

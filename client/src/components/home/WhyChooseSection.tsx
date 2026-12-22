@@ -54,7 +54,7 @@ export const WhyChooseSection: React.FC = () => {
         {/* Left Value Proposition List */}
         <div className="lg:col-span-7">
           <Reveal>
-            <span className="inline-flex items-center rounded-full border border-[#2563EB]/25 bg-[#2563EB]/10 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-[#2563EB]">
+            <span className="inline-flex items-center rounded-full border border-[#2563EB]/20 bg-white px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-[#2563EB] shadow-sm">
               Why Choose TheniTech
             </span>
           </Reveal>
@@ -70,8 +70,8 @@ export const WhyChooseSection: React.FC = () => {
               const Icon = item.icon;
               return (
                 <Reveal key={item.title} delay={idx * 0.05}>
-                  <div className="h-full rounded-2xl border border-[#14243B]/10 bg-white p-5 shadow-sm transition-all hover:-translate-y-0.5 hover:border-[#2563EB]/35 hover:shadow-md">
-                    <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#2563EB]/10 text-[#2563EB]">
+                  <div className="h-full rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition-all hover:-translate-y-0.5 hover:border-[#2563EB]/40 hover:shadow-md">
+                    <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#EFF6FF] text-[#2563EB]">
                       <Icon className="h-5 w-5" />
                     </span>
                     <h3 className="mt-3.5 font-display text-base font-bold text-[#14243B]">
@@ -87,20 +87,20 @@ export const WhyChooseSection: React.FC = () => {
           </div>
         </div>
 
-        {/* Right Interactive Architectural Blueprint Card */}
+        {/* Right Architectural Blueprint Card */}
         <Reveal delay={0.15} className="lg:col-span-5">
-          <div className="relative overflow-hidden rounded-3xl border border-[#3B82F6]/25 bg-[#071426] p-7 text-[#F8FAFC] shadow-2xl sm:p-8">
+          <div className="relative overflow-hidden rounded-3xl border border-[#2563EB]/20 bg-white p-7 text-[#14243B] shadow-xl sm:p-8">
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute -right-16 -top-16 h-64 w-64 rounded-full bg-[#22D3EE]/18 blur-3xl"
+              className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-[#3B82F6]/10 blur-3xl"
             />
-            <span className="text-xs font-mono uppercase tracking-widest text-[#22D3EE]">
+            <span className="text-xs font-mono font-semibold uppercase tracking-widest text-[#2563EB]">
               Engineering Standard
             </span>
-            <h3 className="mt-2 font-display text-2xl font-bold">
+            <h3 className="mt-2 font-display text-2xl font-bold text-[#14243B]">
               Built for Real-World Operations
             </h3>
-            <p className="mt-3 text-sm leading-relaxed text-[#A9B9CE]">
+            <p className="mt-3 text-sm leading-relaxed text-[#475569]">
               We combine consultative discovery with clean full-stack architecture so
               every release remains secure, fast, and maintainable for your team.
             </p>
@@ -126,12 +126,12 @@ export const WhyChooseSection: React.FC = () => {
               ].map((row) => (
                 <div
                   key={row.layer}
-                  className="rounded-xl border border-[#A9B9CE]/15 bg-[#0B1D35]/90 p-3.5"
+                  className="rounded-xl border border-slate-200 bg-[#F8FAFC] p-3.5"
                 >
-                  <p className="text-[11px] font-mono uppercase tracking-wider text-[#22D3EE]">
+                  <p className="text-[11px] font-mono font-semibold uppercase tracking-wider text-[#2563EB]">
                     {row.layer}
                   </p>
-                  <p className="mt-1 text-sm font-medium text-[#F8FAFC]">{row.spec}</p>
+                  <p className="mt-1 text-sm font-semibold text-[#14243B]">{row.spec}</p>
                 </div>
               ))}
             </div>

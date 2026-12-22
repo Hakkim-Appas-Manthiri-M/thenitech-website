@@ -22,29 +22,29 @@ export default async function AboutPage() {
   return (
     <>
       {/* Hero Banner */}
-      <section className="relative overflow-hidden bg-[#071426] pt-32 pb-20">
-        <div className="bg-tech-grid pointer-events-none absolute inset-0 opacity-60" />
+      <section className="relative overflow-hidden bg-gradient-to-b from-[#F8FAFC] to-[#F3F7FC] pt-32 pb-20">
+        <div className="bg-tech-grid-light pointer-events-none absolute inset-0 opacity-75" />
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <span className="inline-flex items-center rounded-full border border-[#22D3EE]/30 bg-[#0B1D35] px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-[#22D3EE]">
+          <span className="inline-flex items-center rounded-full border border-[#2563EB]/20 bg-white px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-[#2563EB] shadow-sm">
             About TheniTech
           </span>
           <StaggeredHeading
             text={siteContent.aboutHeading}
             highlightWords={['Purpose', 'Limits']}
             as="h1"
-            className="mt-5 max-w-4xl font-display text-4xl font-extrabold leading-tight text-[#F8FAFC] sm:text-5xl"
+            className="mt-5 max-w-4xl font-display text-4xl font-extrabold leading-tight text-[#14243B] sm:text-5xl"
           />
-          <p className="mt-6 max-w-3xl text-base leading-relaxed text-[#A9B9CE] sm:text-lg">
+          <p className="mt-6 max-w-3xl text-base leading-relaxed text-[#475569] sm:text-lg">
             {siteContent.aboutDescription}
           </p>
         </div>
       </section>
 
       {/* Editorial Story & Workspace Visual */}
-      <section className="bg-[#F3F7FC] py-20 text-[#14243B]">
+      <section className="bg-white py-20 text-[#14243B]">
         <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
           <Reveal className="lg:col-span-6">
-            <div className="relative aspect-[16/10] overflow-hidden rounded-3xl border border-[#14243B]/10 bg-[#071426] shadow-xl">
+            <div className="relative aspect-[16/10] overflow-hidden rounded-3xl border border-slate-200 bg-[#F3F7FC] shadow-xl">
               <Image
                 src="/images/about-workspace.jpg"
                 alt="TheniTech engineering studio environment"
@@ -59,13 +59,13 @@ export default async function AboutPage() {
             <h2 className="font-display text-3xl font-bold text-[#14243B]">
               Engineering Digital Possibilities. Building Tomorrow.
             </h2>
-            <p className="mt-4 text-base leading-relaxed text-[#334155]">
+            <p className="mt-4 text-base leading-relaxed text-[#475569]">
               Organizations rarely fail from a lack of tools—they stall when software
               and infrastructure become fragmented, rigid, or hard to maintain. At
               TheniTech, we approach every engagement as both engineers and strategic
               consultants.
             </p>
-            <p className="mt-4 text-base leading-relaxed text-[#334155]">
+            <p className="mt-4 text-base leading-relaxed text-[#475569]">
               Whether building a customer-facing web platform, designing an internal
               operations system, integrating AI automation, or advising on cloud
               architecture, our focus stays grounded in clarity, security, and
@@ -90,13 +90,13 @@ export default async function AboutPage() {
       </section>
 
       {/* Three Value Pillars */}
-      <section className="bg-[#0B1D35] py-20">
+      <section className="bg-[#F3F7FC] py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl">
-            <h2 className="font-display text-3xl font-bold text-[#F8FAFC]">
+            <h2 className="font-display text-3xl font-bold text-[#14243B]">
               Our Core Pillars
             </h2>
-            <p className="mt-3 text-sm text-[#A9B9CE] sm:text-base">
+            <p className="mt-3 text-sm text-[#475569] sm:text-base">
               Three guiding principles behind every architecture, interface, and line of
               code we deliver.
             </p>
@@ -124,15 +124,15 @@ export default async function AboutPage() {
               return (
                 <div
                   key={pillar.title}
-                  className="rounded-2xl border border-[#A9B9CE]/15 bg-[#071426]/85 p-7"
+                  className="rounded-2xl border border-slate-200 bg-white p-7 shadow-sm"
                 >
-                  <span className="inline-flex h-12 w-12 items-center justify-center rounded-xl border border-[#3B82F6]/30 bg-[#102743] text-[#22D3EE]">
+                  <span className="inline-flex h-12 w-12 items-center justify-center rounded-xl border border-[#2563EB]/20 bg-[#EFF6FF] text-[#2563EB]">
                     <Icon className="h-6 w-6" />
                   </span>
-                  <h3 className="mt-5 font-display text-xl font-bold text-[#F8FAFC]">
+                  <h3 className="mt-5 font-display text-xl font-bold text-[#14243B]">
                     {pillar.title}
                   </h3>
-                  <p className="mt-2.5 text-sm leading-relaxed text-[#A9B9CE]">
+                  <p className="mt-2.5 text-sm leading-relaxed text-[#475569]">
                     {pillar.desc}
                   </p>
                 </div>
@@ -143,14 +143,14 @@ export default async function AboutPage() {
           <div className="mt-12 flex flex-wrap gap-4">
             <Link
               href="/services"
-              className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#2563EB] to-[#22D3EE] px-6 py-3 text-sm font-semibold text-[#F8FAFC]"
+              className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#2563EB] to-[#0891B2] px-6 py-3 text-sm font-semibold text-white shadow-sm"
             >
               <span>Explore Our Services</span>
               <ArrowRight className="h-4 w-4" />
             </Link>
             <Link
               href="/projects"
-              className="inline-flex items-center gap-2 rounded-xl border border-[#A9B9CE]/25 bg-[#071426] px-6 py-3 text-sm font-semibold text-[#F8FAFC] hover:border-[#22D3EE]/50"
+              className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-6 py-3 text-sm font-semibold text-[#14243B] shadow-sm hover:border-[#2563EB]/40"
             >
               <span>View Sample Demos</span>
             </Link>

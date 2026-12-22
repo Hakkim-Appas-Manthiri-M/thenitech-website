@@ -54,11 +54,11 @@ const INDUSTRIES = [
 
 export const IndustriesSection: React.FC = () => {
   return (
-    <section className="relative bg-[#071426] py-24">
+    <section className="relative bg-[#F3F7FC] py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-3xl text-center">
           <Reveal>
-            <span className="inline-flex items-center rounded-full border border-[#22D3EE]/30 bg-[#0B1D35] px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-[#22D3EE]">
+            <span className="inline-flex items-center rounded-full border border-[#2563EB]/20 bg-white px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-[#2563EB] shadow-sm">
               Industries We Serve
             </span>
           </Reveal>
@@ -66,7 +66,7 @@ export const IndustriesSection: React.FC = () => {
             text="Tailored Digital Solutions Across Growing Sectors."
             highlightWords={['Tailored', 'Digital', 'Solutions']}
             as="h2"
-            className="mt-4 font-display text-3xl font-bold text-[#F8FAFC] sm:text-4xl"
+            className="mt-4 font-display text-3xl font-bold text-[#14243B] sm:text-4xl"
           />
         </div>
 
@@ -75,16 +75,18 @@ export const IndustriesSection: React.FC = () => {
             const Icon = industry.icon;
             return (
               <Reveal key={industry.name} delay={Math.min(idx * 0.05, 0.3)}>
-                <TiltGlowCard className="h-full rounded-2xl border border-[#A9B9CE]/15 bg-[#102743]/65 p-6 transition-colors hover:border-[#22D3EE]/45">
-                  <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#3B82F6]/30 bg-[#0B1D35] text-[#22D3EE]">
-                    <Icon className="h-5 w-5" />
-                  </span>
-                  <h3 className="mt-4 font-display text-lg font-bold text-[#F8FAFC]">
-                    {industry.name}
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-[#A9B9CE]">
-                    {industry.desc}
-                  </p>
+                <TiltGlowCard className="h-full rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition-colors hover:border-[#2563EB]/45 hover:shadow-md">
+                  <div>
+                    <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#2563EB]/20 bg-[#EFF6FF] text-[#2563EB]">
+                      <Icon className="h-5 w-5" />
+                    </span>
+                    <h3 className="mt-4 font-display text-lg font-bold text-[#14243B]">
+                      {industry.name}
+                    </h3>
+                    <p className="mt-2 text-sm leading-relaxed text-[#475569]">
+                      {industry.desc}
+                    </p>
+                  </div>
                 </TiltGlowCard>
               </Reveal>
             );

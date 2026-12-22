@@ -114,13 +114,13 @@ export const TechEcosystemSection: React.FC = () => {
     CATEGORIES.find((c) => c.id === selectedId) || CATEGORIES[0];
 
   return (
-    <section className="relative overflow-hidden bg-[#0B1D35] py-24">
-      <div className="bg-tech-grid pointer-events-none absolute inset-0 opacity-45" />
+    <section className="relative overflow-hidden bg-[#F3F7FC] py-24">
+      <div className="bg-tech-grid-light pointer-events-none absolute inset-0 opacity-60" />
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-3xl text-center">
           <Reveal>
-            <span className="inline-flex items-center rounded-full border border-[#22D3EE]/30 bg-[#071426] px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-[#22D3EE]">
+            <span className="inline-flex items-center rounded-full border border-[#2563EB]/20 bg-white px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-[#2563EB] shadow-sm">
               Technology Ecosystem
             </span>
           </Reveal>
@@ -128,10 +128,10 @@ export const TechEcosystemSection: React.FC = () => {
             text="Where Technology Meets Possibility."
             highlightWords={['Technology', 'Possibility']}
             as="h2"
-            className="mt-4 font-display text-3xl font-bold text-[#F8FAFC] sm:text-4xl"
+            className="mt-4 font-display text-3xl font-bold text-[#14243B] sm:text-4xl"
           />
           <Reveal delay={0.1}>
-            <p className="mt-4 text-sm leading-relaxed text-[#A9B9CE] sm:text-base">
+            <p className="mt-4 text-sm leading-relaxed text-[#475569] sm:text-base">
               Explore the modern frameworks, databases, cloud platforms, and automation
               tools we combine to engineer dependable digital products.
             </p>
@@ -151,11 +151,11 @@ export const TechEcosystemSection: React.FC = () => {
                 className={cn(
                   'relative inline-flex items-center gap-2 rounded-xl border px-4 py-2.5 text-sm font-medium transition-all',
                   active
-                    ? 'border-[#22D3EE]/70 bg-[#102743] text-[#F8FAFC] shadow-glow'
-                    : 'border-[#A9B9CE]/15 bg-[#071426]/70 text-[#A9B9CE] hover:border-[#3B82F6]/45 hover:text-[#F8FAFC]'
+                    ? 'border-[#2563EB] bg-[#2563EB] text-white shadow-[0_10px_24px_-8px_rgba(37,99,235,0.45)]'
+                    : 'border-slate-200 bg-white text-[#475569] hover:border-[#2563EB]/40 hover:text-[#14243B]'
                 )}
               >
-                <Icon className={cn('h-4 w-4', active ? 'text-[#22D3EE]' : 'text-[#3B82F6]')} />
+                <Icon className={cn('h-4 w-4', active ? 'text-white' : 'text-[#2563EB]')} />
                 <span>{cat.label}</span>
               </button>
             );
@@ -163,22 +163,22 @@ export const TechEcosystemSection: React.FC = () => {
         </div>
 
         {/* Connected Constellation Panel */}
-        <div className="mt-10 grid items-center gap-8 rounded-3xl border border-[#A9B9CE]/15 bg-[#071426]/85 p-6 shadow-card-dark sm:p-10 lg:grid-cols-12">
+        <div className="mt-10 grid items-center gap-8 rounded-3xl border border-slate-200 bg-white p-6 shadow-xl sm:p-10 lg:grid-cols-12">
           {/* Left Category Context */}
           <div className="lg:col-span-5">
-            <span className="text-xs font-mono uppercase tracking-widest text-[#22D3EE]">
+            <span className="text-xs font-mono font-semibold uppercase tracking-widest text-[#2563EB]">
               Active Ecosystem Layer
             </span>
-            <h3 className="mt-2 font-display text-2xl font-bold text-[#F8FAFC]">
+            <h3 className="mt-2 font-display text-2xl font-bold text-[#14243B]">
               {activeCategory.label}
             </h3>
-            <p className="mt-3 text-sm leading-relaxed text-[#A9B9CE] sm:text-base">
+            <p className="mt-3 text-sm leading-relaxed text-[#475569] sm:text-base">
               {activeCategory.summary}
             </p>
 
             {/* Quick All-Stack Badges */}
-            <div className="mt-6 border-t border-[#A9B9CE]/15 pt-5">
-              <p className="text-xs font-mono uppercase tracking-wider text-[#A9B9CE]/80">
+            <div className="mt-6 border-t border-slate-200 pt-5">
+              <p className="text-xs font-mono font-semibold uppercase tracking-wider text-[#64748B]">
                 Core Technologies Across Stacks
               </p>
               <div className="mt-3 flex flex-wrap gap-2">
@@ -197,7 +197,7 @@ export const TechEcosystemSection: React.FC = () => {
                 ].map((tech) => (
                   <span
                     key={tech}
-                    className="rounded-lg border border-[#3B82F6]/25 bg-[#0B1D35] px-2.5 py-1 text-xs font-medium text-[#A9B9CE]"
+                    className="rounded-lg border border-slate-200 bg-[#F8FAFC] px-2.5 py-1 text-xs font-medium text-[#334155]"
                   >
                     {tech}
                   </span>
@@ -215,20 +215,20 @@ export const TechEcosystemSection: React.FC = () => {
                   initial={{ opacity: 0, y: 12 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.3, delay: idx * 0.05 }}
-                  className="group relative flex items-center justify-between rounded-2xl border border-[#3B82F6]/25 bg-[#102743]/75 p-4 transition-colors hover:border-[#22D3EE]/60"
+                  className="group relative flex items-center justify-between rounded-2xl border border-slate-200 bg-[#F8FAFC] p-4 transition-colors hover:border-[#2563EB]/45 hover:bg-[#EFF6FF]/60"
                 >
                   <div className="flex items-center gap-3.5">
-                    <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#22D3EE]/35 bg-[#071426] font-mono text-xs font-bold text-[#22D3EE]">
+                    <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#2563EB]/20 bg-white font-mono text-xs font-bold text-[#2563EB] shadow-sm">
                       {item.name.slice(0, 2).toUpperCase()}
                     </span>
                     <div>
-                      <p className="font-display text-sm font-bold text-[#F8FAFC]">
+                      <p className="font-display text-sm font-bold text-[#14243B]">
                         {item.name}
                       </p>
-                      <p className="text-xs text-[#A9B9CE]">{item.role}</p>
+                      <p className="text-xs text-[#475569]">{item.role}</p>
                     </div>
                   </div>
-                  <span className="h-2 w-2 rounded-full bg-[#22D3EE]/60 transition-transform group-hover:scale-125 group-hover:bg-[#22D3EE]" />
+                  <span className="h-2 w-2 rounded-full bg-[#0891B2]/70 transition-transform group-hover:scale-125 group-hover:bg-[#2563EB]" />
                 </motion.div>
               ))}
             </div>

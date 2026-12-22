@@ -19,7 +19,8 @@ export const StaggeredHeading: React.FC<StaggeredHeadingProps> = ({
   as = 'h1',
 }) => {
   const { prefersReducedMotion } = useMediaMotionPreferences();
-  const words = text.split(' ');
+  const safeText = typeof text === 'string' ? text : '';
+  const words = safeText.split(' ').filter(Boolean);
   const Tag = as;
 
   if (prefersReducedMotion) {

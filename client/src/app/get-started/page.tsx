@@ -25,10 +25,10 @@ export default async function GetStartedPage({
 
   return (
     <>
-      <section className="relative overflow-hidden bg-[#071426] pt-32 pb-16">
-        <div className="bg-tech-grid pointer-events-none absolute inset-0 opacity-60" />
+      <section className="relative overflow-hidden bg-gradient-to-b from-[#F8FAFC] to-[#F3F7FC] pt-32 pb-16">
+        <div className="bg-tech-grid-light pointer-events-none absolute inset-0 opacity-75" />
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <span className="inline-flex items-center gap-2 rounded-full border border-[#22D3EE]/30 bg-[#0B1D35] px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-[#22D3EE]">
+          <span className="inline-flex items-center gap-2 rounded-full border border-[#2563EB]/20 bg-white px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-[#2563EB] shadow-sm">
             <Compass className="h-3.5 w-3.5" />
             Project Consultation
           </span>
@@ -36,9 +36,9 @@ export default async function GetStartedPage({
             text="Start Your Project With a Focused Consultation."
             highlightWords={['Focused', 'Consultation']}
             as="h1"
-            className="mt-5 max-w-4xl font-display text-4xl font-extrabold text-[#F8FAFC] sm:text-5xl"
+            className="mt-5 max-w-4xl font-display text-4xl font-extrabold text-[#14243B] sm:text-5xl"
           />
-          <p className="mt-4 max-w-2xl text-base leading-relaxed text-[#A9B9CE] sm:text-lg">
+          <p className="mt-4 max-w-2xl text-base leading-relaxed text-[#475569] sm:text-lg">
             Tell us what you want to build or modernize. We will prepare for a
             structured discovery session covering scope, architecture, and practical
             delivery steps.
@@ -46,13 +46,13 @@ export default async function GetStartedPage({
         </div>
       </section>
 
-      <section className="bg-[#0B1D35] py-16">
+      <section className="bg-[#F3F7FC] py-16">
         <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
-          <div className="rounded-3xl border border-[#A9B9CE]/15 bg-[#102743]/70 p-7 shadow-card-dark sm:p-10 lg:col-span-8">
-            <h2 className="font-display text-2xl font-bold text-[#F8FAFC]">
+          <div className="rounded-3xl border border-slate-200 bg-white p-7 shadow-md sm:p-10 lg:col-span-8">
+            <h2 className="font-display text-2xl font-bold text-[#14243B]">
               Project Consultation Brief
             </h2>
-            <p className="mt-2 mb-7 text-sm text-[#A9B9CE]">
+            <p className="mt-2 mb-7 text-sm text-[#475569]">
               Provide as much context as you currently have—no rigid specification
               required to begin.
             </p>
@@ -60,16 +60,16 @@ export default async function GetStartedPage({
               services={services}
               inquiryType="consultation"
               defaultService={service || ''}
-              variant="dark"
+              variant="light"
             />
           </div>
 
           <aside className="space-y-6 lg:col-span-4">
-            <div className="rounded-3xl border border-[#A9B9CE]/15 bg-[#071426]/85 p-7">
-              <h3 className="font-display text-lg font-bold text-[#F8FAFC]">
+            <div className="rounded-3xl border border-slate-200 bg-white p-7 shadow-sm">
+              <h3 className="font-display text-lg font-bold text-[#14243B]">
                 Consultation Agenda
               </h3>
-              <ul className="mt-5 space-y-4 text-sm text-[#A9B9CE]">
+              <ul className="mt-5 space-y-4 text-sm text-[#475569]">
                 {[
                   {
                     step: '01 / Goals & Context',
@@ -84,28 +84,28 @@ export default async function GetStartedPage({
                     desc: 'Outline sensible milestones, timeline windows, and support options.',
                   },
                 ].map((item) => (
-                  <li key={item.step} className="rounded-2xl border border-[#A9B9CE]/10 bg-[#0B1D35] p-4">
-                    <p className="text-xs font-mono font-semibold text-[#22D3EE]">
+                  <li key={item.step} className="rounded-2xl border border-slate-200 bg-[#F8FAFC] p-4">
+                    <p className="text-xs font-mono font-semibold text-[#2563EB]">
                       {item.step}
                     </p>
-                    <p className="mt-1 text-sm text-[#F8FAFC]/90">{item.desc}</p>
+                    <p className="mt-1 text-sm text-[#14243B]">{item.desc}</p>
                   </li>
                 ))}
               </ul>
             </div>
 
-            <div className="rounded-3xl border border-[#22D3EE]/25 bg-[#102743]/60 p-7">
-              <h3 className="font-display text-base font-bold text-[#F8FAFC]">
+            <div className="rounded-3xl border border-[#2563EB]/20 bg-white p-7 shadow-sm">
+              <h3 className="font-display text-base font-bold text-[#14243B]">
                 No Obligation Discovery
               </h3>
-              <ul className="mt-4 space-y-2.5 text-sm text-[#A9B9CE]">
+              <ul className="mt-4 space-y-2.5 text-sm text-[#475569]">
                 {[
                   'Direct conversation with technical leads',
                   'Honest feasibility & scope recommendations',
                   'Confidentiality respected for your ideas',
                 ].map((pt) => (
                   <li key={pt} className="flex items-start gap-2">
-                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#22D3EE]" />
+                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#2563EB]" />
                     <span>{pt}</span>
                   </li>
                 ))}

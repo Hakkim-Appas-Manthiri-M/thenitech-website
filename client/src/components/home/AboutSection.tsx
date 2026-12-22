@@ -40,8 +40,8 @@ export const AboutSection: React.FC<{ siteContent: SiteContentData }> = ({
       <div className="relative mx-auto grid max-w-7xl items-center gap-14 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
         {/* Visual Editorial Split */}
         <Reveal className="lg:col-span-6">
-          <div className="relative overflow-hidden rounded-3xl border border-[#14243B]/10 bg-[#071426] shadow-2xl">
-            <div className="relative aspect-[16/11] w-full">
+          <div className="relative overflow-hidden rounded-3xl border border-slate-200 bg-white p-2 shadow-xl">
+            <div className="relative aspect-[16/11] w-full overflow-hidden rounded-2xl">
               <Image
                 src="/images/about-workspace.jpg"
                 alt="TheniTech software engineering and consultancy workspace"
@@ -49,20 +49,20 @@ export const AboutSection: React.FC<{ siteContent: SiteContentData }> = ({
                 sizes="(max-width: 1024px) 100vw, 50vw"
                 className="object-cover"
               />
-              <div className="absolute inset-0 bg-gradient-to-tr from-[#071426]/80 via-[#071426]/20 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#14243B]/45 via-transparent to-transparent" />
             </div>
 
-            {/* Subtle HUD Frame Caption */}
-            <div className="glass-panel absolute bottom-4 left-4 right-4 flex items-center justify-between rounded-2xl px-4 py-3 text-[#F8FAFC]">
+            {/* Light Frosted Caption Card */}
+            <div className="glass-panel-light mt-2 flex items-center justify-between rounded-2xl px-4 py-3 text-[#14243B]">
               <div>
-                <p className="text-[11px] font-mono uppercase tracking-wider text-[#22D3EE]">
+                <p className="text-[11px] font-mono font-semibold uppercase tracking-wider text-[#2563EB]">
                   TheniTech Engineering Studio
                 </p>
-                <p className="text-sm font-semibold">
+                <p className="text-sm font-bold">
                   Strategy, Design &amp; Full-Stack Delivery
                 </p>
               </div>
-              <span className="rounded-lg border border-[#22D3EE]/35 bg-[#071426]/70 px-2.5 py-1 text-xs font-mono text-[#22D3EE]">
+              <span className="rounded-lg border border-[#2563EB]/20 bg-[#EFF6FF] px-2.5 py-1 text-xs font-mono font-semibold text-[#2563EB]">
                 IT &amp; Consulting
               </span>
             </div>
@@ -72,7 +72,7 @@ export const AboutSection: React.FC<{ siteContent: SiteContentData }> = ({
         {/* Copy & Three Pillars */}
         <div className="lg:col-span-6">
           <Reveal>
-            <span className="inline-flex items-center gap-2 rounded-full border border-[#2563EB]/25 bg-[#2563EB]/10 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-[#2563EB]">
+            <span className="inline-flex items-center gap-2 rounded-full border border-[#2563EB]/20 bg-white px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-[#2563EB] shadow-sm">
               About TheniTech
             </span>
           </Reveal>
@@ -85,7 +85,7 @@ export const AboutSection: React.FC<{ siteContent: SiteContentData }> = ({
           />
 
           <Reveal delay={0.1}>
-            <p className="mt-5 text-base leading-relaxed text-[#334155] sm:text-lg">
+            <p className="mt-5 text-base leading-relaxed text-[#475569] sm:text-lg">
               {siteContent.aboutDescription}
             </p>
           </Reveal>
@@ -95,8 +95,8 @@ export const AboutSection: React.FC<{ siteContent: SiteContentData }> = ({
               const Icon = pillar.icon;
               return (
                 <Reveal key={pillar.title} delay={0.15 + index * 0.06}>
-                  <div className="h-full rounded-2xl border border-[#14243B]/10 bg-white p-4 shadow-sm transition-shadow hover:shadow-md">
-                    <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#2563EB]/10 text-[#2563EB]">
+                  <div className="h-full rounded-2xl border border-slate-200 bg-white p-4 shadow-sm transition-shadow hover:shadow-md">
+                    <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#EFF6FF] text-[#2563EB]">
                       <Icon className="h-5 w-5" />
                     </span>
                     <h3 className="mt-3 font-display text-base font-bold text-[#14243B]">
@@ -116,7 +116,7 @@ export const AboutSection: React.FC<{ siteContent: SiteContentData }> = ({
               <MagneticButton>
                 <Link
                   href="/about"
-                  className="group inline-flex items-center gap-2 rounded-xl bg-[#14243B] px-6 py-3 text-sm font-semibold text-[#F8FAFC] transition-colors hover:bg-[#2563EB]"
+                  className="group inline-flex items-center gap-2 rounded-xl bg-[#14243B] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#2563EB]"
                 >
                   <span>Learn More About Us</span>
                   <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />

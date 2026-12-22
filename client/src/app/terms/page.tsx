@@ -10,22 +10,21 @@ export const metadata: Metadata = {
 
 export default function TermsPage() {
   return (
-    <section className="bg-[#071426] pt-32 pb-24">
+    <section className="bg-[#F3F7FC] pt-32 pb-24">
       <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-        <span className="text-xs font-mono uppercase tracking-widest text-[#22D3EE]">
+        <span className="text-xs font-mono font-semibold uppercase tracking-widest text-[#2563EB]">
           Legal Documentation
         </span>
-        <h1 className="mt-3 font-display text-4xl font-extrabold text-[#F8FAFC]">
+        <h1 className="mt-3 font-display text-4xl font-extrabold text-[#14243B]">
           Terms &amp; Conditions
         </h1>
-        <p className="mt-3 text-sm text-[#A9B9CE]">
-          Last updated: {new Date().getFullYear()} &middot; TheniTech IT Services &amp;
-          Consultancy
+        <p className="mt-3 text-sm text-[#475569]">
+          Last updated: 2026 &middot; TheniTech IT Services &amp; Consultancy
         </p>
 
-        <div className="mt-10 space-y-8 rounded-3xl border border-[#A9B9CE]/15 bg-[#0B1D35] p-7 text-sm leading-relaxed text-[#A9B9CE] sm:p-10 sm:text-base">
+        <div className="mt-10 space-y-8 rounded-3xl border border-slate-200 bg-white p-7 text-sm leading-relaxed text-[#475569] shadow-sm sm:p-10 sm:text-base">
           <div>
-            <h2 className="font-display text-xl font-bold text-[#F8FAFC]">
+            <h2 className="font-display text-xl font-bold text-[#14243B]">
               1. Acceptance of Terms
             </h2>
             <p className="mt-2.5">
@@ -36,7 +35,7 @@ export default function TermsPage() {
           </div>
 
           <div>
-            <h2 className="font-display text-xl font-bold text-[#F8FAFC]">
+            <h2 className="font-display text-xl font-bold text-[#14243B]">
               2. Website Content &amp; Sample Demonstrations
             </h2>
             <p className="mt-2.5">
@@ -49,7 +48,7 @@ export default function TermsPage() {
           </div>
 
           <div>
-            <h2 className="font-display text-xl font-bold text-[#F8FAFC]">
+            <h2 className="font-display text-xl font-bold text-[#14243B]">
               3. Consultations &amp; Inquiries
             </h2>
             <p className="mt-2.5">
@@ -60,7 +59,7 @@ export default function TermsPage() {
           </div>
 
           <div>
-            <h2 className="font-display text-xl font-bold text-[#F8FAFC]">
+            <h2 className="font-display text-xl font-bold text-[#14243B]">
               4. Intellectual Property
             </h2>
             <p className="mt-2.5">
@@ -73,13 +72,13 @@ export default function TermsPage() {
           </div>
 
           <div>
-            <h2 className="font-display text-xl font-bold text-[#F8FAFC]">
+            <h2 className="font-display text-xl font-bold text-[#14243B]">
               5. Questions
             </h2>
             <p className="mt-2.5">
               For questions regarding these Terms &amp; Conditions, please reach out via
               our{' '}
-              <Link href="/contact" className="text-[#22D3EE] underline">
+              <Link href="/contact" className="font-medium text-[#2563EB] underline">
                 Contact page
               </Link>
               .

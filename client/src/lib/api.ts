@@ -62,14 +62,45 @@ async function safeServerGet<T>(path: string, fallback: T): Promise<T> {
     clearTimeout(timer);
     if (!res.ok) return fallback;
     const json = (await res.json()) as ApiResponse<T>;
-    return json.data ?? fallback;
+    if (!json || json.data === undefined || json.data === null) {
+      return fallback;
+    }
+    if (Array.isArray(fallback) && !Array.isArray(json.data)) {
+      return fallback;
+    }
+    return json.data;
   } catch {
     return fallback;
   }
 }
 
+function normalizeSiteContent(raw: Partial<SiteContentData> | null | undefined): SiteContentData {
+  if (!raw || typeof raw !== 'object') return fallbackSiteContent;
+  return {
+    ...fallbackSiteContent,
+    ...raw,
+    heroBadge: raw.heroBadge || fallbackSiteContent.heroBadge,
+    heroHeading: raw.heroHeading || fallbackSiteContent.heroHeading,
+    heroDescription: raw.heroDescription || fallbackSiteContent.heroDescription,
+    aboutHeading: raw.aboutHeading || fallbackSiteContent.aboutHeading,
+    aboutDescription: raw.aboutDescription || fallbackSiteContent.aboutDescription,
+    ctaHeading: raw.ctaHeading || fallbackSiteContent.ctaHeading,
+    ctaDescription: raw.ctaDescription || fallbackSiteContent.ctaDescription,
+    contactEmail: raw.contactEmail || fallbackSiteContent.contactEmail,
+    contactPhone: raw.contactPhone || fallbackSiteContent.contactPhone,
+    contactAddress: raw.contactAddress || fallbackSiteContent.contactAddress,
+    socialLinks: {
+      ...fallbackSiteContent.socialLinks,
+      ...(raw.socialLinks || {}),
+    },
+  };
+}
+
 export const publicApi = {
-  getServices: () => safeServerGet<ServiceItem[]>('/services', fallbackServices),
+  getServices: async () => {
+    const data = await safeServerGet<ServiceItem[]>('/services', fallbackServices);
+    return Array.isArray(data) && data.length > 0 ? data : fallbackServices;
+  },
   getServiceBySlug: async (slug: string): Promise<ServiceItem | null> => {
     try {
       const controller = new AbortController();
@@ -81,18 +112,23 @@ export const publicApi = {
       clearTimeout(timer);
       if (res.ok) {
         const json = (await res.json()) as ApiResponse<ServiceItem>;
-        return json.data;
+        if (json?.data?.title) return json.data;
       }
     } catch {
       // Fallback below
     }
     return fallbackServices.find((s) => s.slug === slug) ?? null;
   },
-  getProjects: (featuredOnly = false) =>
-    safeServerGet<ProjectItem[]>(
+  getProjects: async (featuredOnly = false) => {
+    const fallback = featuredOnly
+      ? fallbackProjects.filter((p) => p.featured)
+      : fallbackProjects;
+    const data = await safeServerGet<ProjectItem[]>(
       `/projects${featuredOnly ? '?featured=true' : ''}`,
-      featuredOnly ? fallbackProjects.filter((p) => p.featured) : fallbackProjects
-    ),
+      fallback
+    );
+    return Array.isArray(data) ? data : fallback;
+  },
   getProjectBySlug: async (
     slug: string
   ): Promise<{ project: ProjectItem | null; related: ProjectItem[] }> => {
@@ -106,10 +142,12 @@ export const publicApi = {
       clearTimeout(timer);
       if (res.ok) {
         const json = await res.json();
-        return {
-          project: json.data ?? null,
-          related: json.related ?? [],
-        };
+        if (json?.data?.title) {
+          return {
+            project: json.data,
+            related: Array.isArray(json.related) ? json.related : [],
+          };
+        }
       }
     } catch {
       // Fallback below
@@ -118,11 +156,24 @@ export const publicApi = {
     const related = fallbackProjects.filter((p) => p.slug !== slug).slice(0, 3);
     return { project: found, related };
   },
-  getFaqs: () => safeServerGet<FaqItem[]>('/faqs', fallbackFaqs),
-  getTestimonials: () =>
-    safeServerGet<TestimonialItem[]>('/testimonials', fallbackTestimonials),
-  getSiteContent: () =>
-    safeServerGet<SiteContentData>('/site-content', fallbackSiteContent),
+  getFaqs: async () => {
+    const data = await safeServerGet<FaqItem[]>('/faqs', fallbackFaqs);
+    return Array.isArray(data) ? data : fallbackFaqs;
+  },
+  getTestimonials: async () => {
+    const data = await safeServerGet<TestimonialItem[]>(
+      '/testimonials',
+      fallbackTestimonials
+    );
+    return Array.isArray(data) ? data : fallbackTestimonials;
+  },
+  getSiteContent: async () => {
+    const data = await safeServerGet<SiteContentData>(
+      '/site-content',
+      fallbackSiteContent
+    );
+    return normalizeSiteContent(data);
+  },
   submitInquiry: (body: Record<string, unknown>) =>
     fetchJson<{ id: string; emailDeliveryStatus: string }>('/inquiries', {
       method: 'POST',
@@ -218,6 +269,7 @@ export const adminApi = {
     fetchJson<null>(`/admin/projects/${id}`, {
       method: 'DELETE',
       headers: token ? { Authorization: `Bearer ${token}` } : {},
+      body: undefined,
     }),
   getFaqs: (token?: string) =>
     fetchJson<FaqItem[]>('/admin/faqs', {
@@ -239,6 +291,7 @@ export const adminApi = {
     fetchJson<null>(`/admin/faqs/${id}`, {
       method: 'DELETE',
       headers: token ? { Authorization: `Bearer ${token}` } : {},
+      body: undefined,
     }),
   getTestimonials: (token?: string) =>
     fetchJson<TestimonialItem[]>('/admin/testimonials', {
@@ -264,6 +317,7 @@ export const adminApi = {
     fetchJson<null>(`/admin/testimonials/${id}`, {
       method: 'DELETE',
       headers: token ? { Authorization: `Bearer ${token}` } : {},
+      body: undefined,
     }),
   updateSiteContent: (payload: SiteContentData, token?: string) =>
     fetchJson<SiteContentData>('/admin/site-content', {

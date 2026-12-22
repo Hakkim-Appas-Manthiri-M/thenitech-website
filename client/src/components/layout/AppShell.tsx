@@ -19,7 +19,7 @@ export const AppShell: React.FC<AppShellProps> = ({
 }) => {
   return (
     <SmoothScrollProvider>
-      <div className="flex min-h-screen flex-col bg-[#071426] text-[#F8FAFC]">
+      <div className="flex min-h-screen flex-col bg-[#F8FAFC] text-[#14243B]">
         <Header services={services} />
         <main className="flex-1">{children}</main>
         <Footer services={services} siteContent={siteContent} />
