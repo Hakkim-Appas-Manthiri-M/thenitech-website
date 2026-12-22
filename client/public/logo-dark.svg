@@ -1,0 +1,17 @@
+<svg width="240" height="56" viewBox="0 0 240 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="g-dark" x1="8" y1="8" x2="48" y2="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2563EB"/>
+      <stop offset="55%" stop-color="#3B82F6"/>
+      <stop offset="100%" stop-color="#22D3EE"/>
+    </linearGradient>
+  </defs>
+  <rect width="240" height="56" rx="12" fill="#071426"/>
+  <path d="M28 8L45 17.75V37.25L28 47L11 37.25V17.75L28 8Z" fill="#0B1D35" stroke="url(#g-dark)" stroke-width="2"/>
+  <path d="M18.5 21H37.5M28 21V37" stroke="url(#g-dark)" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="18.5" cy="21" r="2.2" fill="#22D3EE"/>
+  <circle cx="37.5" cy="21" r="2.2" fill="#3B82F6"/>
+  <circle cx="28" cy="21" r="2.2" fill="#F8FAFC"/>
+  <circle cx="28" cy="37" r="2.2" fill="#22D3EE"/>
+  <text x="60" y="34" fill="#F8FAFC" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="700">Theni<tspan fill="#22D3EE">Tech</tspan></text>
+</svg>

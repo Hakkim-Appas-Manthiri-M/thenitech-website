@@ -1,0 +1,93 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-primary: #071426;
+  --bg-secondary: #0b1d35;
+  --bg-card: #102743;
+  --brand-blue: #2563eb;
+  --brand-electric: #3b82f6;
+  --brand-cyan: #22d3ee;
+  --text-primary: #f8fafc;
+  --text-secondary: #a9b9ce;
+  --bg-light: #f3f7fc;
+  --text-dark: #14243b;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: #071426;
+  color: #f8fafc;
+}
+
+body {
+  background-color: #071426;
+  color: #f8fafc;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background-color: rgba(34, 211, 238, 0.25);
+  color: #f8fafc;
+}
+
+/* Subtle architectural grid background */
+.bg-tech-grid {
+  background-image:
+    linear-gradient(to right, rgba(59, 130, 246, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(59, 130, 246, 0.08) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+.bg-tech-grid-light {
+  background-image:
+    linear-gradient(to right, rgba(20, 36, 59, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(20, 36, 59, 0.05) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+/* Restrained glassmorphism panels */
+.glass-panel {
+  background: rgba(16, 39, 67, 0.62);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(169, 185, 206, 0.16);
+}
+
+.glass-panel-light {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(20, 36, 59, 0.09);
+}
+
+.gradient-text-animated {
+  background: linear-gradient(90deg, #3b82f6, #22d3ee, #60a5fa, #22d3ee);
+  background-size: 250% 250%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gradient-shift 6s ease infinite;
+}
+
+/* Accessible visible focus rings */
+:focus-visible {
+  outline: 2px solid #22d3ee;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
